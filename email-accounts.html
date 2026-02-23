@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Accounts — cPanel &amp; WHM Documentation</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="layout">
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚙️</div>
+        <div>
+          <strong>cPanel &amp; WHM</strong>
+          <small>Version 132.0.24</small>
+        </div>
+      </a>
+    </div>
+
+    <div class="sidebar-search">
+      <input type="text" class="search-input" placeholder="Search documentation…" aria-label="Search">
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Documentation navigation">
+
+      <!-- Getting Started -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-start">
+          Getting Started <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-start">
+          <li><a href="index.html" class="nav-link">Introduction</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- cPanel -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-cpanel">
+          cPanel <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-cpanel">
+
+          <!-- Email -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-email">
+              📧 Email <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-email">
+              <li><a href="email-accounts.html" class="nav-sub-link active">Email Accounts</a></li>
+              <li><a href="email-forwarders.html" class="nav-sub-link">Email Forwarders</a></li>
+              <li><a href="spam-filters.html" class="nav-sub-link">Spam Filters</a></li>
+            </ul>
+          </li>
+
+          <!-- Files -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-files">
+              📁 Files <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-files">
+              <li><a href="file-manager.html" class="nav-sub-link">File Manager</a></li>
+              <li><a href="ftp-accounts.html" class="nav-sub-link">FTP Accounts</a></li>
+              <li><a href="backup-restore.html" class="nav-sub-link">Backup &amp; Restore</a></li>
+            </ul>
+          </li>
+
+          <!-- Databases -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-db">
+              🗄️ Databases <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-db">
+              <li><a href="database-management.html" class="nav-sub-link">MySQL Databases</a></li>
+            </ul>
+          </li>
+
+          <!-- Security -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-security">
+              🔒 Security <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-security">
+              <li><a href="ssl-tls.html" class="nav-sub-link">SSL/TLS Manager</a></li>
+            </ul>
+          </li>
+
+          <!-- Domains -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-domains">
+              🌐 Domains <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-domains">
+              <li><a href="dns-zone-editor.html" class="nav-sub-link">DNS Zone Editor</a></li>
+            </ul>
+          </li>
+
+          <!-- Advanced -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-advanced">
+              ⚙️ Advanced <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-advanced">
+              <li><a href="cron-jobs.html" class="nav-sub-link">Cron Jobs</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- WHM -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-whm">
+          WHM <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-whm">
+
+          <!-- Account Management -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-whm-accounts">
+              👥 Account Management <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-whm-accounts">
+              <li><a href="whm-create-account.html" class="nav-sub-link">Create Account</a></li>
+              <li><a href="whm-suspend-account.html" class="nav-sub-link">Suspend Account</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+    </nav>
+  </aside>
+  <!-- ===== END SIDEBAR ===== -->
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+      <div class="topbar-breadcrumb">
+        <span>cPanel</span>
+        <span class="arrow">→</span>
+        <span>Email</span>
+        <span class="arrow">→</span>
+        <span class="current">Email Accounts</span>
+      </div>
+      <span class="topbar-badge">v132.0.24</span>
+    </header>
+
+    <div class="content-wrapper">
+      <article class="content">
+
+        <header class="page-header">
+          <div class="page-category">cPanel — Email</div>
+          <h1 class="page-title">Email Accounts</h1>
+          <p class="page-subtitle">
+            Create, configure, and manage email addresses for your domain directly from cPanel.
+          </p>
+          <div class="page-meta">
+            <span>📅 Updated for v132.0.24</span>
+            <span>⏱ 5 min read</span>
+            <span class="badge badge-green">Beginner Friendly</span>
+          </div>
+        </header>
+
+        <!-- Video placeholder -->
+        <div class="video-placeholder">
+          <div class="video-play-btn" role="button" aria-label="Play video">▶</div>
+          <div class="video-title">Managing Email Accounts in cPanel</div>
+          <div class="video-subtitle">Email · ~6 minutes</div>
+          <div class="video-badge">📺 Tutorial Video</div>
+        </div>
+
+        <h2 id="overview">Overview</h2>
+        <p>
+          The <strong>Email Accounts</strong> feature in cPanel lets you create and manage professional
+          email addresses associated with your domain (e.g., <code>info@yourdomain.com</code>). From a
+          single interface you can set passwords, control storage quotas, and access webmail — all without
+          needing to contact your hosting provider.
+        </p>
+        <p>
+          Each email account you create is a full mailbox that can be accessed via webmail in a browser
+          or configured in any standard email client (Outlook, Thunderbird, Apple Mail, etc.) using IMAP
+          or POP3.
+        </p>
+
+        <h2 id="create-a-new-email-account">Create a New Email Account</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Log in to cPanel</strong>
+              <p>Open your browser and navigate to <code>https://yourdomain.com:2083</code>. Enter your cPanel username and password, then click <strong>Log In</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Navigate to Email Accounts</strong>
+              <p>From the cPanel home screen, locate the <strong>Email</strong> section and click <strong>Email Accounts</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Click the "Create" button</strong>
+              <p>On the Email Accounts page, click the <strong>Create</strong> button in the top-right corner to open the account creation form.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <strong>Enter the email address and set a password</strong>
+              <p>Type the username portion of the address (e.g., <code>info</code> to create <code>info@yourdomain.com</code>). Then set a strong password — use the built-in <strong>Password Generator</strong> for maximum security.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <strong>Set the Mailbox Quota (Storage Space)</strong>
+              <p>Choose how much disk space this mailbox may use. A quota of <strong>512 MB</strong> is suitable for most users; select <strong>Unlimited</strong> if storage is not a concern on your plan.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">6</div>
+            <div class="step-content">
+              <strong>Click "Create" to finish</strong>
+              <p>Review your settings and click the <strong>Create</strong> button at the bottom of the form. Your new email account will appear in the accounts list immediately.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="ui-path">
+          <span>cPanel Dashboard</span>
+          <span class="arrow">→</span>
+          <span>Email</span>
+          <span class="arrow">→</span>
+          <span>Email Accounts</span>
+          <span class="arrow">→</span>
+          <span>Create</span>
+        </div>
+
+        <h2 id="connect-your-email-client">Connect Your Email Client</h2>
+        <p>
+          Use the server details below to configure any standard email client. Replace
+          <code>yourdomain.com</code> with your actual domain name.
+        </p>
+        <table class="docs-table">
+          <thead>
+            <tr>
+              <th>Protocol</th>
+              <th>Incoming Server</th>
+              <th>Port</th>
+              <th>Outgoing Server</th>
+              <th>Port</th>
+              <th>Encryption</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>IMAP</td>
+              <td><code>mail.yourdomain.com</code></td>
+              <td>993</td>
+              <td><code>mail.yourdomain.com</code></td>
+              <td>465</td>
+              <td>SSL/TLS</td>
+            </tr>
+            <tr>
+              <td>POP3</td>
+              <td><code>mail.yourdomain.com</code></td>
+              <td>995</td>
+              <td><code>mail.yourdomain.com</code></td>
+              <td>465</td>
+              <td>SSL/TLS</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout info">
+          <span class="callout-icon">ℹ️</span>
+          <p>cPanel also provides a quick-setup link for popular email clients (Outlook, Thunderbird,
+          iOS Mail, Android). After creating an account, click <strong>Connect Devices</strong> next
+          to it in the Email Accounts list for automatic configuration instructions.</p>
+        </div>
+
+        <h2 id="manage-existing-accounts">Manage Existing Accounts</h2>
+        <p>
+          To change settings for an existing email account, go to <strong>Email &gt; Email Accounts</strong>
+          in cPanel. Each account in the list has the following actions:
+        </p>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Change Password</strong>
+              <p>Click <strong>Manage</strong> next to the account, then enter and confirm the new password in the <strong>Security</strong> section. Click <strong>Update Email Settings</strong> to save.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Update Quota</strong>
+              <p>In the same <strong>Manage</strong> screen, scroll to the <strong>Storage</strong> section. Enter a new quota in MB or choose <strong>Unlimited</strong>, then click <strong>Update Email Settings</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Delete an Account</strong>
+              <p>On the Email Accounts list page, click <strong>Delete</strong> next to the account you wish to remove. Confirm the deletion when prompted. <em>This action is irreversible and permanently removes all messages in the mailbox.</em></p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="callout warning">
+          <span class="callout-icon">⚠️</span>
+          <p><strong>Security reminder:</strong> Never share your email password. Use cPanel's built-in
+          <strong>Password Generator</strong> to create strong passwords and update them regularly.</p>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- Page Navigation -->
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="index.html" class="page-nav-btn prev">
+            <span class="nav-arrow">←</span>
+            <div class="nav-info">
+              <span class="nav-label">Previous</span>
+              <span class="nav-title">Introduction</span>
+            </div>
+          </a>
+          <a href="email-forwarders.html" class="page-nav-btn next">
+            <div class="nav-info">
+              <span class="nav-label">Next</span>
+              <span class="nav-title">Email Forwarders</span>
+            </div>
+            <span class="nav-arrow">→</span>
+          </a>
+        </nav>
+
+      </article>
+
+      <!-- Table of Contents -->
+      <aside class="toc" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#create-a-new-email-account">Create a New Email Account</a></li>
+          <li><a href="#connect-your-email-client">Connect Your Email Client</a></li>
+          <li><a href="#manage-existing-accounts">Manage Existing Accounts</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="docs-footer">
+      <span>© 2024 cPanel, L.L.C. Documentation compiled by <a href="#">Bit.af</a> for Aria Target.</span>
+      <span>cPanel &amp; WHM Version 132.0.24</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // Sidebar toggle (mobile)
+  const menuToggle = document.getElementById('menu-toggle');
+  const sidebar    = document.getElementById('sidebar');
+  const overlay    = document.getElementById('sidebar-overlay');
+
+  menuToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('visible');
+  });
+
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('visible');
+  });
+
+  // Collapsible nav sections
+  document.querySelectorAll('.nav-section-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('.nav-sub-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+</script>
+</body>
+</html>

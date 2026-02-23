@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Introduction — cPanel &amp; WHM Documentation</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="layout">
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚙️</div>
+        <div>
+          <strong>cPanel &amp; WHM</strong>
+          <small>Version 132.0.24</small>
+        </div>
+      </a>
+    </div>
+
+    <div class="sidebar-search">
+      <input type="text" class="search-input" placeholder="Search documentation…" aria-label="Search">
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Documentation navigation">
+
+      <!-- Getting Started -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-start">
+          Getting Started <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-start">
+          <li><a href="index.html" class="nav-link active">Introduction</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- cPanel -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-cpanel">
+          cPanel <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-cpanel">
+
+          <!-- Email -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-email">
+              📧 Email <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-email">
+              <li><a href="email-accounts.html" class="nav-sub-link">Email Accounts</a></li>
+              <li><a href="email-forwarders.html" class="nav-sub-link">Email Forwarders</a></li>
+              <li><a href="spam-filters.html" class="nav-sub-link">Spam Filters</a></li>
+            </ul>
+          </li>
+
+          <!-- Files -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-files">
+              📁 Files <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-files">
+              <li><a href="file-manager.html" class="nav-sub-link">File Manager</a></li>
+              <li><a href="ftp-accounts.html" class="nav-sub-link">FTP Accounts</a></li>
+              <li><a href="backup-restore.html" class="nav-sub-link">Backup &amp; Restore</a></li>
+            </ul>
+          </li>
+
+          <!-- Databases -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-db">
+              🗄️ Databases <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-db">
+              <li><a href="database-management.html" class="nav-sub-link">MySQL Databases</a></li>
+            </ul>
+          </li>
+
+          <!-- Security -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-security">
+              🔒 Security <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-security">
+              <li><a href="ssl-tls.html" class="nav-sub-link">SSL/TLS Manager</a></li>
+            </ul>
+          </li>
+
+          <!-- Domains -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-domains">
+              🌐 Domains <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-domains">
+              <li><a href="dns-zone-editor.html" class="nav-sub-link">DNS Zone Editor</a></li>
+            </ul>
+          </li>
+
+          <!-- Advanced -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-advanced">
+              ⚙️ Advanced <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-advanced">
+              <li><a href="cron-jobs.html" class="nav-sub-link">Cron Jobs</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- WHM -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-whm">
+          WHM <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-whm">
+
+          <!-- Account Management -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-whm-accounts">
+              👥 Account Management <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-whm-accounts">
+              <li><a href="whm-create-account.html" class="nav-sub-link">Create Account</a></li>
+              <li><a href="whm-suspend-account.html" class="nav-sub-link">Suspend Account</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+    </nav>
+  </aside>
+  <!-- ===== END SIDEBAR ===== -->
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+      <div class="topbar-breadcrumb">
+        <span class="current">Introduction</span>
+      </div>
+      <span class="topbar-badge">v132.0.24</span>
+    </header>
+
+    <div class="content-wrapper">
+      <article class="content">
+
+        <header class="page-header">
+          <div class="page-category">Getting Started</div>
+          <h1 class="page-title">Welcome to cPanel &amp; WHM Documentation</h1>
+          <p class="page-subtitle">
+            A practical, step-by-step guide to managing your hosting environment with
+            cPanel &amp; WHM Version 132.0.24. Built for everyday users—no guesswork required.
+          </p>
+          <div class="page-meta">
+            <span>📅 Updated for v132.0.24</span>
+            <span>⏱ 5 min read</span>
+            <span class="badge badge-green">Beginner Friendly</span>
+          </div>
+        </header>
+
+        <!-- Video placeholder -->
+        <div class="video-placeholder">
+          <div class="video-play-btn" role="button" aria-label="Play video">▶</div>
+          <div class="video-title">Getting Started with cPanel &amp; WHM</div>
+          <div class="video-subtitle">Overview · ~8 minutes</div>
+          <div class="video-badge">📺 Tutorial Video</div>
+        </div>
+
+        <h2 id="what-is-cpanel">What is cPanel?</h2>
+        <p>
+          <strong>cPanel</strong> is a Linux-based web hosting control panel that provides a graphical
+          interface and automation tools to simplify the process of hosting a website. It allows you to
+          manage all aspects of your web hosting account—email, files, databases, domains, and security—
+          from a single, easy-to-use dashboard.
+        </p>
+        <p>
+          cPanel runs on your hosting server and is typically accessed via your browser at a URL like
+          <code>https://yourdomain.com:2083</code> or <code>https://your-server-ip:2083</code>.
+        </p>
+
+        <h2 id="what-is-whm">What is WHM?</h2>
+        <p>
+          <strong>WHM (WebHost Manager)</strong> is the server-level control panel that sits above
+          cPanel. Server administrators and resellers use WHM to create and manage multiple cPanel
+          accounts, configure server-wide settings, monitor resources, and perform administrative tasks.
+          WHM is accessed at <code>https://your-server-ip:2087</code>.
+        </p>
+
+        <div class="callout info">
+          <span class="callout-icon">ℹ️</span>
+          <p><strong>Who is this guide for?</strong>
+          This documentation is designed for hosting account owners who want to manage their own website,
+          email, and database through cPanel, as well as administrators and resellers who manage multiple
+          hosting accounts through WHM.</p>
+        </div>
+
+        <h2 id="how-to-access-cpanel">How to Access cPanel</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Open your browser</strong>
+              <p>Navigate to your cPanel login URL. This is typically provided in your hosting welcome email.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Enter your credentials</strong>
+              <p>Type your cPanel <strong>Username</strong> and <strong>Password</strong>, then click <strong>Log In</strong>. Your username and temporary password were sent in your hosting welcome email.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Explore the Dashboard</strong>
+              <p>After logging in, you will see the cPanel home screen with sections for Email, Files, Databases, Domains, Security, and more.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="ui-path">
+          <span>Browser</span>
+          <span class="arrow">→</span>
+          <span>https://yourdomain.com:2083</span>
+          <span class="arrow">→</span>
+          <span>Enter Username &amp; Password</span>
+          <span class="arrow">→</span>
+          <span>Log In</span>
+        </div>
+
+        <h2 id="how-to-access-whm">How to Access WHM</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Navigate to the WHM URL</strong>
+              <p>Open <code>https://your-server-ip:2087</code> or <code>https://yourdomain.com:2087</code> in your browser.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Log in as root or reseller</strong>
+              <p>Enter your <strong>root</strong> server password (or your reseller credentials) and click <strong>Log In</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Browse WHM features</strong>
+              <p>The WHM dashboard presents server management categories on the left sidebar. Use the search bar at the top to quickly find any feature.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="callout warning">
+          <span class="callout-icon">⚠️</span>
+          <p><strong>Security Notice:</strong> Always use a strong, unique password for your cPanel and WHM accounts. Enable two-factor authentication (2FA) under <strong>Security Center &gt; Two-Factor Authentication</strong> for added protection.</p>
+        </div>
+
+        <h2 id="key-features">Key Features Covered in This Guide</h2>
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon">📧</div>
+            <div class="card-title">Email Accounts</div>
+            <p class="card-desc">Create and manage email addresses for your domain.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📁</div>
+            <div class="card-title">File Manager</div>
+            <p class="card-desc">Upload, edit, and organise your website files directly in the browser.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🗄️</div>
+            <div class="card-title">MySQL Databases</div>
+            <p class="card-desc">Create databases and users for your web applications.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔒</div>
+            <div class="card-title">SSL/TLS</div>
+            <p class="card-desc">Install and manage SSL certificates to secure your site.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🌐</div>
+            <div class="card-title">DNS Zone Editor</div>
+            <p class="card-desc">Manage your domain's DNS records and routing.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">👥</div>
+            <div class="card-title">WHM Accounts</div>
+            <p class="card-desc">Create and manage hosting accounts from WHM.</p>
+          </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- Page Navigation -->
+        <nav class="page-nav" aria-label="Page navigation">
+          <span></span>
+          <a href="email-accounts.html" class="page-nav-btn next">
+            <div class="nav-info">
+              <span class="nav-label">Next</span>
+              <span class="nav-title">Email Accounts</span>
+            </div>
+            <span class="nav-arrow">→</span>
+          </a>
+        </nav>
+
+      </article>
+
+      <!-- Table of Contents -->
+      <aside class="toc" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#what-is-cpanel">What is cPanel?</a></li>
+          <li><a href="#what-is-whm">What is WHM?</a></li>
+          <li><a href="#how-to-access-cpanel">Accessing cPanel</a></li>
+          <li><a href="#how-to-access-whm">Accessing WHM</a></li>
+          <li><a href="#key-features">Key Features</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="docs-footer">
+      <span>© 2024 cPanel, L.L.C. Documentation compiled by <a href="#">Bit.af</a> for Aria Target.</span>
+      <span>cPanel &amp; WHM Version 132.0.24</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // Sidebar toggle (mobile)
+  const menuToggle = document.getElementById('menu-toggle');
+  const sidebar    = document.getElementById('sidebar');
+  const overlay    = document.getElementById('sidebar-overlay');
+
+  menuToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('visible');
+  });
+
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('visible');
+  });
+
+  // Collapsible nav sections
+  document.querySelectorAll('.nav-section-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('.nav-sub-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+</script>
+</body>
+</html>

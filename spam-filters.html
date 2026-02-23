@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spam Filters — cPanel &amp; WHM Documentation</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="layout">
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚙️</div>
+        <div>
+          <strong>cPanel &amp; WHM</strong>
+          <small>Version 132.0.24</small>
+        </div>
+      </a>
+    </div>
+
+    <div class="sidebar-search">
+      <input type="text" class="search-input" placeholder="Search documentation…" aria-label="Search">
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Documentation navigation">
+
+      <!-- Getting Started -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-start">
+          Getting Started <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-start">
+          <li><a href="index.html" class="nav-link">Introduction</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- cPanel -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-cpanel">
+          cPanel <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-cpanel">
+
+          <!-- Email -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-email">
+              📧 Email <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-email">
+              <li><a href="email-accounts.html" class="nav-sub-link">Email Accounts</a></li>
+              <li><a href="email-forwarders.html" class="nav-sub-link">Email Forwarders</a></li>
+              <li><a href="spam-filters.html" class="nav-sub-link active">Spam Filters</a></li>
+            </ul>
+          </li>
+
+          <!-- Files -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-files">
+              📁 Files <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-files">
+              <li><a href="file-manager.html" class="nav-sub-link">File Manager</a></li>
+              <li><a href="ftp-accounts.html" class="nav-sub-link">FTP Accounts</a></li>
+              <li><a href="backup-restore.html" class="nav-sub-link">Backup &amp; Restore</a></li>
+            </ul>
+          </li>
+
+          <!-- Databases -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-db">
+              🗄️ Databases <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-db">
+              <li><a href="database-management.html" class="nav-sub-link">MySQL Databases</a></li>
+            </ul>
+          </li>
+
+          <!-- Security -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-security">
+              🔒 Security <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-security">
+              <li><a href="ssl-tls.html" class="nav-sub-link">SSL/TLS Manager</a></li>
+            </ul>
+          </li>
+
+          <!-- Domains -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-domains">
+              🌐 Domains <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-domains">
+              <li><a href="dns-zone-editor.html" class="nav-sub-link">DNS Zone Editor</a></li>
+            </ul>
+          </li>
+
+          <!-- Advanced -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-advanced">
+              ⚙️ Advanced <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-advanced">
+              <li><a href="cron-jobs.html" class="nav-sub-link">Cron Jobs</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- WHM -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-whm">
+          WHM <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-whm">
+
+          <!-- Account Management -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-whm-accounts">
+              👥 Account Management <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-whm-accounts">
+              <li><a href="whm-create-account.html" class="nav-sub-link">Create Account</a></li>
+              <li><a href="whm-suspend-account.html" class="nav-sub-link">Suspend Account</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+    </nav>
+  </aside>
+  <!-- ===== END SIDEBAR ===== -->
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+      <div class="topbar-breadcrumb">
+        <span>cPanel</span>
+        <span class="arrow">→</span>
+        <span>Email</span>
+        <span class="arrow">→</span>
+        <span class="current">Spam Filters</span>
+      </div>
+      <span class="topbar-badge">v132.0.24</span>
+    </header>
+
+    <div class="content-wrapper">
+      <article class="content">
+
+        <header class="page-header">
+          <div class="page-category">cPanel — Email</div>
+          <h1 class="page-title">Spam Filters (SpamAssassin)</h1>
+          <p class="page-subtitle">
+            Reduce unwanted email with cPanel's built-in spam filtering powered by Apache SpamAssassin.
+          </p>
+          <div class="page-meta">
+            <span>📅 Updated for v132.0.24</span>
+            <span>⏱ 5 min read</span>
+            <span class="badge badge-blue">Intermediate</span>
+          </div>
+        </header>
+
+        <!-- Video placeholder -->
+        <div class="video-placeholder">
+          <div class="video-play-btn" role="button" aria-label="Play video">▶</div>
+          <div class="video-title">Configuring Spam Filters in cPanel</div>
+          <div class="video-subtitle">Email · ~7 minutes</div>
+          <div class="video-badge">📺 Tutorial Video</div>
+        </div>
+
+        <h2 id="overview">Overview</h2>
+        <p>
+          cPanel integrates <strong>Apache SpamAssassin</strong>, an open-source spam detection engine
+          that analyses every incoming message and assigns it a numerical <strong>spam score</strong>.
+          The score reflects how many known spam indicators the message triggered — the higher the score,
+          the more likely the message is spam.
+        </p>
+        <p>
+          Emails that exceed the configured threshold are automatically marked (a header such as
+          <code>X-Spam-Status: Yes</code> is added) or optionally deleted before they reach your inbox.
+          You can tune the threshold, enable a dedicated Spam Box folder, and maintain custom whitelist
+          and blacklist rules to fine-tune filtering for your account.
+        </p>
+
+        <h2 id="enable-spam-filters">Enable Spam Filters</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Log in to cPanel</strong>
+              <p>Open your browser and navigate to <code>https://yourdomain.com:2083</code>. Enter your cPanel username and password, then click <strong>Log In</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Go to Email &gt; Spam Filters</strong>
+              <p>From the cPanel home screen, locate the <strong>Email</strong> section and click <strong>Spam Filters</strong>.</p>
+              <div class="ui-path">
+                <span>cPanel</span>
+                <span class="arrow">→</span>
+                <span>Email</span>
+                <span class="arrow">→</span>
+                <span>Spam Filters</span>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Toggle "Process New Emails and Mark them as Spam" to ON</strong>
+              <p>Click the toggle switch next to <strong>Process New Emails and Mark them as Spam</strong> to enable SpamAssassin for your account. When active, the toggle will show as enabled.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <strong>Optionally enable "Automatically Delete New Spam (Auto-Delete)"</strong>
+              <p>If you want spam emails permanently removed rather than just marked, toggle <strong>Automatically Delete New Spam (Auto-Delete)</strong> to ON. See the warning below before enabling this option.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="callout warning">
+          <span class="callout-icon">⚠️</span>
+          <p><strong>Auto-Delete caution:</strong> Auto-Delete permanently removes emails that score
+          above the threshold without placing them in a recoverable folder. Use it cautiously — legitimate
+          emails can sometimes be mis-classified as spam (false positives), and deleted messages cannot
+          be recovered.</p>
+        </div>
+
+        <h2 id="adjust-the-spam-threshold-score">Adjust the Spam Threshold Score</h2>
+        <p>
+          The spam threshold controls how aggressively SpamAssassin filters your mail. The <strong>default
+          score is 5</strong> — messages scoring 5 or higher are treated as spam. Lowering the threshold
+          makes filtering stricter (more emails flagged); raising it makes filtering more permissive.
+        </p>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Open Spam Filters settings</strong>
+              <p>Navigate to <strong>Email &gt; Spam Filters</strong> in cPanel and ensure spam processing is enabled.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Click "Spam Threshold Score"</strong>
+              <p>Under the <strong>Spam Threshold Score</strong> section, click <strong>Configure Settings</strong> to expand the threshold controls.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Enter your desired score and save</strong>
+              <p>Type a new numeric value in the score field (e.g., <code>4</code> for stricter filtering or <code>7</code> for looser filtering). Click <strong>Update Scoring Options</strong> to apply the change.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h2 id="configure-spam-box">Configure Spam Box</h2>
+        <p>
+          Instead of deleting or only marking spam, you can redirect flagged messages to a dedicated
+          <strong>Spam</strong> folder. This lets you review false positives before they are lost.
+        </p>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Go to Email &gt; Spam Filters</strong>
+              <p>Navigate to the Spam Filters page in cPanel.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Enable "Move New Spam to Spam Box"</strong>
+              <p>Toggle <strong>Move New Spam to Spam Box</strong> to ON. cPanel will create a <code>Spam</code> folder in your mailbox and automatically route detected spam there.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Review the Spam folder regularly</strong>
+              <p>Check the Spam folder periodically in webmail or your email client to ensure no legitimate messages were mis-classified. Mark any false positives as "Not Spam" to train the filter.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h2 id="whitelist--blacklist-senders">Whitelist &amp; Blacklist Senders</h2>
+        <p>
+          You can override SpamAssassin's automatic scoring by manually specifying trusted senders
+          (whitelist) or known spam sources (blacklist).
+        </p>
+        <table class="docs-table">
+          <thead>
+            <tr>
+              <th>List</th>
+              <th>Purpose</th>
+              <th>Example Entry</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Whitelist (Allow)</td>
+              <td>Always deliver mail from this sender</td>
+              <td><code>friend@trusted.com</code></td>
+            </tr>
+            <tr>
+              <td>Blacklist (Block)</td>
+              <td>Always mark/delete mail from this sender</td>
+              <td><code>spam@badactor.net</code></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout info">
+          <span class="callout-icon">ℹ️</span>
+          <p>You can use wildcards in your whitelist and blacklist entries. For example,
+          <code>*@spammydomain.com</code> will block all email addresses originating from that domain,
+          while <code>*@trusted-partner.com</code> will whitelist all addresses from a trusted
+          organisation.</p>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- Page Navigation -->
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="email-forwarders.html" class="page-nav-btn prev">
+            <span class="nav-arrow">←</span>
+            <div class="nav-info">
+              <span class="nav-label">Previous</span>
+              <span class="nav-title">Email Forwarders</span>
+            </div>
+          </a>
+          <a href="file-manager.html" class="page-nav-btn next">
+            <div class="nav-info">
+              <span class="nav-label">Next</span>
+              <span class="nav-title">File Manager</span>
+            </div>
+            <span class="nav-arrow">→</span>
+          </a>
+        </nav>
+
+      </article>
+
+      <!-- Table of Contents -->
+      <aside class="toc" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#enable-spam-filters">Enable Spam Filters</a></li>
+          <li><a href="#adjust-the-spam-threshold-score">Adjust Threshold Score</a></li>
+          <li><a href="#configure-spam-box">Configure Spam Box</a></li>
+          <li><a href="#whitelist--blacklist-senders">Whitelist &amp; Blacklist</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="docs-footer">
+      <span>© 2024 cPanel, L.L.C. Documentation compiled by <a href="#">Bit.af</a> for Aria Target.</span>
+      <span>cPanel &amp; WHM Version 132.0.24</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // Sidebar toggle (mobile)
+  const menuToggle = document.getElementById('menu-toggle');
+  const sidebar    = document.getElementById('sidebar');
+  const overlay    = document.getElementById('sidebar-overlay');
+
+  menuToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('visible');
+  });
+
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('visible');
+  });
+
+  // Collapsible nav sections
+  document.querySelectorAll('.nav-section-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('.nav-sub-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+</script>
+</body>
+</html>

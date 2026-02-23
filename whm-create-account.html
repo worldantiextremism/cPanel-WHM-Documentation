@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create a Hosting Account — cPanel &amp; WHM Documentation</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="layout">
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚙️</div>
+        <div>
+          <strong>cPanel &amp; WHM</strong>
+          <small>Version 132.0.24</small>
+        </div>
+      </a>
+    </div>
+
+    <div class="sidebar-search">
+      <input type="text" class="search-input" placeholder="Search documentation…" aria-label="Search">
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Documentation navigation">
+
+      <!-- Getting Started -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-start">
+          Getting Started <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-start">
+          <li><a href="index.html" class="nav-link">Introduction</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- cPanel -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-cpanel">
+          cPanel <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-cpanel">
+
+          <!-- Email -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-email">
+              📧 Email <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-email">
+              <li><a href="email-accounts.html" class="nav-sub-link">Email Accounts</a></li>
+              <li><a href="email-forwarders.html" class="nav-sub-link">Email Forwarders</a></li>
+              <li><a href="spam-filters.html" class="nav-sub-link">Spam Filters</a></li>
+            </ul>
+          </li>
+
+          <!-- Files -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-files">
+              📁 Files <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-files">
+              <li><a href="file-manager.html" class="nav-sub-link">File Manager</a></li>
+              <li><a href="ftp-accounts.html" class="nav-sub-link">FTP Accounts</a></li>
+              <li><a href="backup-restore.html" class="nav-sub-link">Backup &amp; Restore</a></li>
+            </ul>
+          </li>
+
+          <!-- Databases -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-db">
+              🗄️ Databases <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-db">
+              <li><a href="database-management.html" class="nav-sub-link">MySQL Databases</a></li>
+            </ul>
+          </li>
+
+          <!-- Security -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-security">
+              🔒 Security <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-security">
+              <li><a href="ssl-tls.html" class="nav-sub-link">SSL/TLS Manager</a></li>
+            </ul>
+          </li>
+
+          <!-- Domains -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-domains">
+              🌐 Domains <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-domains">
+              <li><a href="dns-zone-editor.html" class="nav-sub-link">DNS Zone Editor</a></li>
+            </ul>
+          </li>
+
+          <!-- Advanced -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-advanced">
+              ⚙️ Advanced <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-advanced">
+              <li><a href="cron-jobs.html" class="nav-sub-link">Cron Jobs</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- WHM -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-whm">
+          WHM <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-whm">
+
+          <!-- Account Management -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-whm-accounts">
+              👥 Account Management <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-whm-accounts">
+              <li><a href="whm-create-account.html" class="nav-sub-link active">Create Account</a></li>
+              <li><a href="whm-suspend-account.html" class="nav-sub-link">Suspend Account</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+    </nav>
+  </aside>
+  <!-- ===== END SIDEBAR ===== -->
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+      <div class="topbar-breadcrumb">
+        <span>WHM</span>
+        <span class="arrow">→</span>
+        <span>Account Management</span>
+        <span class="arrow">→</span>
+        <span class="current">Create Account</span>
+      </div>
+      <span class="topbar-badge">v132.0.24</span>
+    </header>
+
+    <div class="content-wrapper">
+      <article class="content">
+
+        <header class="page-header">
+          <div class="page-category">WHM — Account Management</div>
+          <h1 class="page-title">Create a Hosting Account</h1>
+          <p class="page-subtitle">
+            Provision a new cPanel hosting account for a client or domain from the WHM control panel.
+          </p>
+          <div class="page-meta">
+            <span>📅 Updated for v132.0.24</span>
+            <span>⏱ 6 min read</span>
+            <span class="badge badge-orange">WHM</span>
+          </div>
+        </header>
+
+        <!-- Video placeholder -->
+        <div class="video-placeholder">
+          <div class="video-play-btn" role="button" aria-label="Play video">▶</div>
+          <div class="video-title">Creating a cPanel Account in WHM</div>
+          <div class="video-subtitle">WHM · ~7 minutes</div>
+          <div class="video-badge">📺 Tutorial Video</div>
+        </div>
+
+        <div class="callout info">
+          <span class="callout-icon">ℹ️</span>
+          <p><strong>Note:</strong> WHM (WebHost Manager) is the server-level control panel. Only the server root user or resellers with appropriate permissions can create accounts in WHM.</p>
+        </div>
+
+        <h2 id="prerequisites">Prerequisites</h2>
+        <ul>
+          <li>A hosting package (feature list) should be created first so you can assign resource limits quickly.</li>
+          <li>A registered domain name that will be associated with the account.</li>
+          <li>The client's contact email address.</li>
+        </ul>
+
+        <h2 id="create-a-new-account">Create a New Account</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Log in to WHM</strong>
+              <p>Open your browser and navigate to <code>https://your-server-ip:2087</code>. Enter your <strong>root</strong> or reseller credentials and click <strong>Log In</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Navigate to Create a New Account</strong>
+              <div class="ui-path">
+                <span>WHM</span>
+                <span class="arrow">→</span>
+                <span>Account Functions</span>
+                <span class="arrow">→</span>
+                <span>Create a New Account</span>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Find the feature via search</strong>
+              <p>In the left search bar type <strong>Create</strong> and click <strong>Create a New Account</strong> from the results.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <strong>Section "Domain Information"</strong>
+              <p>Fill in the required fields:</p>
+              <ul>
+                <li><strong>Domain</strong> — the primary domain (e.g., <code>clientdomain.com</code>).</li>
+                <li><strong>Username</strong> — auto-generated from the domain; max 8 characters.</li>
+                <li><strong>Password</strong> — use the built-in password generator for a strong password.</li>
+                <li><strong>Email</strong> — the account owner's contact email address.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <strong>Section "Package"</strong>
+              <p>Select a hosting package from the dropdown to apply predefined resource limits, <strong>or</strong> manually configure Disk Space, Bandwidth, Subdomains, FTP Accounts, and Email Accounts.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">6</div>
+            <div class="step-content">
+              <strong>Section "Settings"</strong>
+              <p>Configure the cPanel theme. Choose <strong>paper_lantern</strong> or <strong>jupiter</strong> — <em>jupiter</em> is the default in v132.0.24.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">7</div>
+            <div class="step-content">
+              <strong>Section "DNS Settings"</strong>
+              <p>Choose whether to automatically set up a DNS zone for the domain. It is recommended to leave this set to <strong>Yes</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">8</div>
+            <div class="step-content">
+              <strong>Section "Mail Settings"</strong>
+              <p>Leave the defaults unless you require custom mail routing (e.g., routing mail to a remote mail server).</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">9</div>
+            <div class="step-content">
+              <strong>Section "CGI &amp; PHP"</strong>
+              <p>Select the PHP version for the domain (e.g., <strong>PHP 8.2</strong>). Available versions depend on your server configuration.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">10</div>
+            <div class="step-content">
+              <strong>Create the account</strong>
+              <p>Click <strong>Create</strong> at the bottom of the page to provision the account.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="callout success">
+          <span class="callout-icon">✅</span>
+          <p><strong>Success!</strong> On success, WHM displays the new account's cPanel URL, username, and a temporary password. Share these details securely with your client.</p>
+        </div>
+
+        <h2 id="account-details-reference">Account Details Reference</h2>
+        <table class="docs-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Description</th>
+              <th>Example / Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Domain</td>
+              <td>Primary domain for the account</td>
+              <td><code>clientdomain.com</code></td>
+            </tr>
+            <tr>
+              <td>Username</td>
+              <td>cPanel login username (≤8 chars)</td>
+              <td><code>clientdo</code></td>
+            </tr>
+            <tr>
+              <td>Password</td>
+              <td>Secure password for the cPanel account</td>
+              <td>Use Password Generator</td>
+            </tr>
+            <tr>
+              <td>Email</td>
+              <td>Account owner notification email</td>
+              <td><code>client@email.com</code></td>
+            </tr>
+            <tr>
+              <td>Package</td>
+              <td>Predefined resource limits</td>
+              <td>Basic, Professional, etc.</td>
+            </tr>
+            <tr>
+              <td>PHP Version</td>
+              <td>PHP interpreter for the domain</td>
+              <td>PHP 8.2 (recommended)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="verify-the-account">Verify the Account Was Created</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Navigate to List Accounts</strong>
+              <div class="ui-path">
+                <span>WHM</span>
+                <span class="arrow">→</span>
+                <span>Account Information</span>
+                <span class="arrow">→</span>
+                <span>List Accounts</span>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Search for the new account</strong>
+              <p>Use the search box to find the username or domain. The account should appear in the list with its domain, username, and resource usage.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Log in to the new cPanel</strong>
+              <p>Click the cPanel icon next to the account to log in directly and confirm the account is fully functional.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="callout warning">
+          <span class="callout-icon">⚠️</span>
+          <p><strong>Important:</strong> Usernames cannot be changed after account creation. Choose the username carefully — it becomes the server home directory name (e.g., <code>/home/clientdo</code>).</p>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- Page Navigation -->
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="cron-jobs.html" class="page-nav-btn prev">
+            <span class="nav-arrow">←</span>
+            <div class="nav-info">
+              <span class="nav-label">Previous</span>
+              <span class="nav-title">Cron Jobs</span>
+            </div>
+          </a>
+          <a href="whm-suspend-account.html" class="page-nav-btn next">
+            <div class="nav-info">
+              <span class="nav-label">Next</span>
+              <span class="nav-title">Suspend Account</span>
+            </div>
+            <span class="nav-arrow">→</span>
+          </a>
+        </nav>
+
+      </article>
+
+      <!-- Table of Contents -->
+      <aside class="toc" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#prerequisites">Prerequisites</a></li>
+          <li><a href="#create-a-new-account">Create a New Account</a></li>
+          <li><a href="#account-details-reference">Account Details Reference</a></li>
+          <li><a href="#verify-the-account">Verify the Account</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="docs-footer">
+      <span>© 2024 cPanel, L.L.C. Documentation compiled by <a href="#">Bit.af</a> for Aria Target.</span>
+      <span>cPanel &amp; WHM Version 132.0.24</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // Sidebar toggle (mobile)
+  const menuToggle = document.getElementById('menu-toggle');
+  const sidebar    = document.getElementById('sidebar');
+  const overlay    = document.getElementById('sidebar-overlay');
+
+  menuToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('visible');
+  });
+
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('visible');
+  });
+
+  // Collapsible nav sections
+  document.querySelectorAll('.nav-section-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('.nav-sub-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+</script>
+</body>
+</html>

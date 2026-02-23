@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FTP Accounts — cPanel &amp; WHM Documentation</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="layout">
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚙️</div>
+        <div>
+          <strong>cPanel &amp; WHM</strong>
+          <small>Version 132.0.24</small>
+        </div>
+      </a>
+    </div>
+
+    <div class="sidebar-search">
+      <input type="text" class="search-input" placeholder="Search documentation…" aria-label="Search">
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Documentation navigation">
+
+      <!-- Getting Started -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-start">
+          Getting Started <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-start">
+          <li><a href="index.html" class="nav-link">Introduction</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- cPanel -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-cpanel">
+          cPanel <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-cpanel">
+
+          <!-- Email -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-email">
+              📧 Email <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-email">
+              <li><a href="email-accounts.html" class="nav-sub-link">Email Accounts</a></li>
+              <li><a href="email-forwarders.html" class="nav-sub-link">Email Forwarders</a></li>
+              <li><a href="spam-filters.html" class="nav-sub-link">Spam Filters</a></li>
+            </ul>
+          </li>
+
+          <!-- Files -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-files">
+              📁 Files <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-files">
+              <li><a href="file-manager.html" class="nav-sub-link">File Manager</a></li>
+              <li><a href="ftp-accounts.html" class="nav-sub-link active">FTP Accounts</a></li>
+              <li><a href="backup-restore.html" class="nav-sub-link">Backup &amp; Restore</a></li>
+            </ul>
+          </li>
+
+          <!-- Databases -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-db">
+              🗄️ Databases <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-db">
+              <li><a href="database-management.html" class="nav-sub-link">MySQL Databases</a></li>
+            </ul>
+          </li>
+
+          <!-- Security -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-security">
+              🔒 Security <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-security">
+              <li><a href="ssl-tls.html" class="nav-sub-link">SSL/TLS Manager</a></li>
+            </ul>
+          </li>
+
+          <!-- Domains -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-domains">
+              🌐 Domains <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-domains">
+              <li><a href="dns-zone-editor.html" class="nav-sub-link">DNS Zone Editor</a></li>
+            </ul>
+          </li>
+
+          <!-- Advanced -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-advanced">
+              ⚙️ Advanced <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-advanced">
+              <li><a href="cron-jobs.html" class="nav-sub-link">Cron Jobs</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- WHM -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-whm">
+          WHM <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-whm">
+
+          <!-- Account Management -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-whm-accounts">
+              👥 Account Management <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-whm-accounts">
+              <li><a href="whm-create-account.html" class="nav-sub-link">Create Account</a></li>
+              <li><a href="whm-suspend-account.html" class="nav-sub-link">Suspend Account</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+    </nav>
+  </aside>
+  <!-- ===== END SIDEBAR ===== -->
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+      <div class="topbar-breadcrumb">
+        <span>cPanel</span>
+        <span class="arrow">→</span>
+        <span>Files</span>
+        <span class="arrow">→</span>
+        <span class="current">FTP Accounts</span>
+      </div>
+      <span class="topbar-badge">v132.0.24</span>
+    </header>
+
+    <div class="content-wrapper">
+      <article class="content">
+
+        <header class="page-header">
+          <div class="page-category">cPanel — Files</div>
+          <h1 class="page-title">FTP Accounts</h1>
+          <p class="page-subtitle">
+            Create dedicated FTP users to grant secure file transfer access to specific directories on your server.
+          </p>
+          <div class="page-meta">
+            <span>📅 Updated for v132.0.24</span>
+            <span>⏱ 5 min read</span>
+            <span class="badge badge-green">Beginner Friendly</span>
+          </div>
+        </header>
+
+        <!-- Video placeholder -->
+        <div class="video-placeholder">
+          <div class="video-play-btn" role="button" aria-label="Play video">▶</div>
+          <div class="video-title">Creating FTP Accounts in cPanel</div>
+          <div class="video-subtitle">Files · ~5 minutes</div>
+          <div class="video-badge">📺 Tutorial Video</div>
+        </div>
+
+        <h2 id="what-is-ftp">What is FTP?</h2>
+        <p>
+          <strong>FTP (File Transfer Protocol)</strong> is a standard network protocol used to transfer
+          files between your local computer and a web server. cPanel lets you create individual FTP
+          accounts — each with its own username, password, and restricted directory — so you can grant
+          collaborators (such as web designers or developers) access to specific parts of your server
+          without sharing your main cPanel credentials.
+        </p>
+        <p>
+          You connect to an FTP account using an FTP client application (such as FileZilla) and the
+          connection settings provided by cPanel. Once connected, you can upload, download, rename, and
+          delete files within the permitted directory.
+        </p>
+
+        <h2 id="create-an-ftp-account">Create an FTP Account</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Log in to cPanel and open FTP Accounts</strong>
+              <p>Log in to your cPanel account, then locate the <strong>Files</strong> section and
+              click <strong>FTP Accounts</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Navigate to "Add FTP Account"</strong>
+              <p>On the FTP Accounts page, locate the <strong>Add FTP Account</strong> form at the
+              top of the page.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Enter the FTP Login username</strong>
+              <p>Type the username for this FTP account in the <strong>Login</strong> field (e.g.,
+              <code>designer</code>). The full FTP username will be
+              <code>designer@yourdomain.com</code>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <strong>Enter a strong password</strong>
+              <p>Type a strong password in the <strong>Password</strong> field and confirm it. Use
+              the <strong>Password Generator</strong> to create a secure random password.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <strong>Set the Directory</strong>
+              <p>Enter the path that this FTP user will be restricted to (e.g.,
+              <code>/public_html/subfolder</code>). The user will not be able to browse above this
+              directory. Leave blank to default to the home directory.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">6</div>
+            <div class="step-content">
+              <strong>Set Quota and create the account</strong>
+              <p>Choose a storage quota — select <strong>Unlimited</strong> or enter a value in MB
+              to cap how much this user can upload. Then click <strong>Create FTP Account</strong>
+              to finish.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="ui-path">
+          <span>cPanel</span>
+          <span class="arrow">→</span>
+          <span>Files</span>
+          <span class="arrow">→</span>
+          <span>FTP Accounts</span>
+          <span class="arrow">→</span>
+          <span>Add FTP Account</span>
+        </div>
+
+        <div class="callout info">
+          <span class="callout-icon">ℹ️</span>
+          <p>Restrict FTP accounts to specific subdirectories (e.g., <code>/public_html/uploads</code>)
+          rather than granting full server access. This limits the damage if credentials are ever
+          compromised.</p>
+        </div>
+
+        <h2 id="ftp-connection-settings">FTP Connection Settings</h2>
+        <p>
+          Use the following settings in your FTP client to connect. Replace
+          <code>yourdomain.com</code> with your actual domain name.
+        </p>
+        <table class="docs-table">
+          <thead>
+            <tr>
+              <th>Setting</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Host</td>
+              <td><code>ftp.yourdomain.com</code></td>
+            </tr>
+            <tr>
+              <td>Port</td>
+              <td>21 (FTP) / 990 (FTPS)</td>
+            </tr>
+            <tr>
+              <td>Protocol</td>
+              <td>FTP or FTPS (Explicit TLS)</td>
+            </tr>
+            <tr>
+              <td>Username</td>
+              <td><code>user@yourdomain.com</code></td>
+            </tr>
+            <tr>
+              <td>Password</td>
+              <td>(your FTP password)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="recommended-ftp-clients">Recommended FTP Clients</h2>
+        <p>Any standard FTP client can connect using the settings above. The following are widely used
+        and free:</p>
+        <ul>
+          <li><strong>FileZilla</strong> — Windows / Mac / Linux. Open-source, feature-rich, and
+          supports FTP, FTPS, and SFTP.</li>
+          <li><strong>Cyberduck</strong> — Mac / Windows. Clean interface with support for FTP, SFTP,
+          and cloud storage services.</li>
+          <li><strong>WinSCP</strong> — Windows only. Specialises in SFTP and SCP with a familiar
+          two-panel file explorer layout.</li>
+        </ul>
+
+        <div class="callout warning">
+          <span class="callout-icon">⚠️</span>
+          <p><strong>Use encrypted connections:</strong> Plain FTP is not encrypted — your credentials
+          and file contents are transmitted in clear text. Always use <strong>FTPS</strong> (FTP over
+          TLS) or <strong>SFTP</strong> (SSH File Transfer Protocol) to transfer files securely.</p>
+        </div>
+
+        <h2 id="delete-an-ftp-account">Delete an FTP Account</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Go to FTP Accounts in cPanel</strong>
+              <p>Navigate to <strong>Files &gt; FTP Accounts</strong>. Scroll down to the
+              <strong>FTP Accounts</strong> list at the bottom of the page.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Click "Delete" next to the account</strong>
+              <p>Locate the FTP account you want to remove and click the <strong>Delete</strong>
+              link in its row.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Confirm the deletion</strong>
+              <p>cPanel will ask whether to also delete the files in the associated directory.
+              Choose your preference and click <strong>Delete FTP Account</strong> to confirm.
+              The account is removed immediately.</p>
+            </div>
+          </li>
+        </ol>
+
+        <hr class="section-divider">
+
+        <!-- Page Navigation -->
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="file-manager.html" class="page-nav-btn prev">
+            <span class="nav-arrow">←</span>
+            <div class="nav-info">
+              <span class="nav-label">Previous</span>
+              <span class="nav-title">File Manager</span>
+            </div>
+          </a>
+          <a href="backup-restore.html" class="page-nav-btn next">
+            <div class="nav-info">
+              <span class="nav-label">Next</span>
+              <span class="nav-title">Backup &amp; Restore</span>
+            </div>
+            <span class="nav-arrow">→</span>
+          </a>
+        </nav>
+
+      </article>
+
+      <!-- Table of Contents -->
+      <aside class="toc" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#what-is-ftp">What is FTP?</a></li>
+          <li><a href="#create-an-ftp-account">Create an FTP Account</a></li>
+          <li><a href="#ftp-connection-settings">FTP Connection Settings</a></li>
+          <li><a href="#recommended-ftp-clients">Recommended FTP Clients</a></li>
+          <li><a href="#delete-an-ftp-account">Delete an FTP Account</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="docs-footer">
+      <span>© 2024 cPanel, L.L.C. Documentation compiled by <a href="#">Bit.af</a> for Aria Target.</span>
+      <span>cPanel &amp; WHM Version 132.0.24</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // Sidebar toggle (mobile)
+  const menuToggle = document.getElementById('menu-toggle');
+  const sidebar    = document.getElementById('sidebar');
+  const overlay    = document.getElementById('sidebar-overlay');
+
+  menuToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('visible');
+  });
+
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('visible');
+  });
+
+  // Collapsible nav sections
+  document.querySelectorAll('.nav-section-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('.nav-sub-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+</script>
+</body>
+</html>

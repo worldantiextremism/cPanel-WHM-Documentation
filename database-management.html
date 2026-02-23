@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MySQL Databases — cPanel &amp; WHM Documentation</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="layout">
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚙️</div>
+        <div>
+          <strong>cPanel &amp; WHM</strong>
+          <small>Version 132.0.24</small>
+        </div>
+      </a>
+    </div>
+
+    <div class="sidebar-search">
+      <input type="text" class="search-input" placeholder="Search documentation…" aria-label="Search">
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Documentation navigation">
+
+      <!-- Getting Started -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-start">
+          Getting Started <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-start">
+          <li><a href="index.html" class="nav-link">Introduction</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- cPanel -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-cpanel">
+          cPanel <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-cpanel">
+
+          <!-- Email -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-email">
+              📧 Email <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-email">
+              <li><a href="email-accounts.html" class="nav-sub-link">Email Accounts</a></li>
+              <li><a href="email-forwarders.html" class="nav-sub-link">Email Forwarders</a></li>
+              <li><a href="spam-filters.html" class="nav-sub-link">Spam Filters</a></li>
+            </ul>
+          </li>
+
+          <!-- Files -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-files">
+              📁 Files <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-files">
+              <li><a href="file-manager.html" class="nav-sub-link">File Manager</a></li>
+              <li><a href="ftp-accounts.html" class="nav-sub-link">FTP Accounts</a></li>
+              <li><a href="backup-restore.html" class="nav-sub-link">Backup &amp; Restore</a></li>
+            </ul>
+          </li>
+
+          <!-- Databases -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-db">
+              🗄️ Databases <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-db">
+              <li><a href="database-management.html" class="nav-sub-link active">MySQL Databases</a></li>
+            </ul>
+          </li>
+
+          <!-- Security -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-security">
+              🔒 Security <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-security">
+              <li><a href="ssl-tls.html" class="nav-sub-link">SSL/TLS Manager</a></li>
+            </ul>
+          </li>
+
+          <!-- Domains -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-domains">
+              🌐 Domains <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-domains">
+              <li><a href="dns-zone-editor.html" class="nav-sub-link">DNS Zone Editor</a></li>
+            </ul>
+          </li>
+
+          <!-- Advanced -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-advanced">
+              ⚙️ Advanced <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-advanced">
+              <li><a href="cron-jobs.html" class="nav-sub-link">Cron Jobs</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- WHM -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-whm">
+          WHM <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-whm">
+
+          <!-- Account Management -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-whm-accounts">
+              👥 Account Management <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-whm-accounts">
+              <li><a href="whm-create-account.html" class="nav-sub-link">Create Account</a></li>
+              <li><a href="whm-suspend-account.html" class="nav-sub-link">Suspend Account</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+    </nav>
+  </aside>
+  <!-- ===== END SIDEBAR ===== -->
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+      <div class="topbar-breadcrumb">
+        <span>cPanel</span>
+        <span class="arrow">→</span>
+        <span>Databases</span>
+        <span class="arrow">→</span>
+        <span class="current">MySQL Databases</span>
+      </div>
+      <span class="topbar-badge">v132.0.24</span>
+    </header>
+
+    <div class="content-wrapper">
+      <article class="content">
+
+        <header class="page-header">
+          <div class="page-category">cPanel — Databases</div>
+          <h1 class="page-title">MySQL Databases</h1>
+          <p class="page-subtitle">
+            Create and manage MySQL databases and users for your web applications (WordPress, Joomla, custom apps).
+          </p>
+          <div class="page-meta">
+            <span>📅 Updated for v132.0.24</span>
+            <span>⏱ 8 min read</span>
+            <span class="badge badge-green">Beginner Friendly</span>
+          </div>
+        </header>
+
+        <!-- Video placeholder -->
+        <div class="video-placeholder">
+          <div class="video-play-btn" role="button" aria-label="Play video">▶</div>
+          <div class="video-title">MySQL Database Setup in cPanel</div>
+          <div class="video-subtitle">Databases · ~8 minutes</div>
+          <div class="video-badge">📺 Tutorial Video</div>
+        </div>
+
+        <div class="callout info">
+          <span class="callout-icon">ℹ️</span>
+          <p>Most web applications (WordPress, Joomla, Magento) require a MySQL database, a database user,
+          and those two linked together before installation.</p>
+        </div>
+
+        <h2 id="create-a-mysql-database">Create a MySQL Database</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Log in to cPanel and navigate to MySQL Databases</strong>
+              <p>Log in to your cPanel account, then go to the <strong>Databases</strong> section and
+              click <strong>MySQL Databases</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Open the MySQL Databases tool</strong>
+              <div class="ui-path">
+                <span>cPanel</span>
+                <span class="arrow">→</span>
+                <span>Databases</span>
+                <span class="arrow">→</span>
+                <span>MySQL Databases</span>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Enter a database name and create it</strong>
+              <p>Under <strong>Create New Database</strong>, type a name for your database
+              (e.g., <code>myapp_db</code>) and click <strong>Create Database</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <strong>Note the full database name</strong>
+              <p>cPanel prepends your account username to the database name. The full name shown will
+              be something like <code>prefix_myapp_db</code> — use this exact name when configuring
+              your application.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h2 id="create-a-database-user">Create a Database User</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Scroll to "MySQL Users" and add a new user</strong>
+              <p>On the same MySQL Databases page, scroll down to the <strong>MySQL Users</strong>
+              section and click <strong>Add New User</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Enter credentials</strong>
+              <p>Enter a <strong>Username</strong> and a strong <strong>Password</strong>. Use the
+              <strong>Password Generator</strong> to create a secure password automatically.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Click "Create User"</strong>
+              <p>Click the <strong>Create User</strong> button. cPanel will confirm the user has
+              been created.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h2 id="add-user-to-database">Add User to Database</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Select the user and database</strong>
+              <p>Scroll to the <strong>Add User To Database</strong> section. Select your newly
+              created <strong>User</strong> and the target <strong>Database</strong> from
+              the dropdowns.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Click "Add"</strong>
+              <p>Click the <strong>Add</strong> button to proceed to the privileges screen.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Assign privileges and save</strong>
+              <p>On the next screen, select <strong>All Privileges</strong> then click
+              <strong>Make Changes</strong> to save.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="callout warning">
+          <span class="callout-icon">⚠️</span>
+          <p>Grant only the privileges your application needs. For most web apps, select
+          <strong>All Privileges</strong>. For a read-only reporting user, select only
+          <strong>SELECT</strong>.</p>
+        </div>
+
+        <h2 id="phpmyadmin">phpMyAdmin</h2>
+        <p>
+          phpMyAdmin is a web-based graphical interface for managing MySQL databases. You can use it
+          to browse tables, run SQL queries, and import or export data.
+        </p>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Open phpMyAdmin</strong>
+              <p>In cPanel, go to <strong>Databases &gt; phpMyAdmin</strong>. phpMyAdmin will open
+              in a new tab, already authenticated with your cPanel credentials.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Select your database</strong>
+              <p>In the left panel, click the name of the database you want to manage. The right
+              panel will show all tables it contains.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Browse, query, import, or export</strong>
+              <p>Use the tabs at the top — <strong>Browse</strong>, <strong>SQL</strong>,
+              <strong>Import</strong>, and <strong>Export</strong> — to interact with your
+              data visually.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h2 id="database-reference-table">Database Reference Table</h2>
+        <table class="docs-table">
+          <thead>
+            <tr>
+              <th>Term</th>
+              <th>Meaning</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Database</td>
+              <td>A named collection of tables</td>
+              <td><code>wordpress_db</code></td>
+            </tr>
+            <tr>
+              <td>Database User</td>
+              <td>A user with login credentials</td>
+              <td><code>wp_user</code></td>
+            </tr>
+            <tr>
+              <td>Host</td>
+              <td>Always 'localhost' for cPanel apps</td>
+              <td><code>localhost</code></td>
+            </tr>
+            <tr>
+              <td>Prefix</td>
+              <td>Username prepended to DB name</td>
+              <td><code>user123_wp_db</code></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="delete-a-database">Delete a Database</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Export a backup first</strong>
+              <p>Before deleting, open <strong>phpMyAdmin</strong>, select the database, and use
+              the <strong>Export</strong> tab to download a full SQL backup.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Locate the database in the list</strong>
+              <p>In cPanel under <strong>Databases &gt; MySQL Databases</strong>, scroll to the
+              <strong>Current Databases</strong> table and find the database you want to remove.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Click "Delete" and confirm</strong>
+              <p>Click <strong>Delete</strong> next to the database name. Confirm the action when
+              prompted. The database and all its data will be permanently removed.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="callout danger">
+          <span class="callout-icon">🚨</span>
+          <p><strong>Deleting a database is PERMANENT</strong> and cannot be undone from cPanel.
+          Always export a backup via phpMyAdmin before deleting.</p>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- Page Navigation -->
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="backup-restore.html" class="page-nav-btn prev">
+            <span class="nav-arrow">←</span>
+            <div class="nav-info">
+              <span class="nav-label">Previous</span>
+              <span class="nav-title">Backup &amp; Restore</span>
+            </div>
+          </a>
+          <a href="ssl-tls.html" class="page-nav-btn next">
+            <div class="nav-info">
+              <span class="nav-label">Next</span>
+              <span class="nav-title">SSL/TLS Manager</span>
+            </div>
+            <span class="nav-arrow">→</span>
+          </a>
+        </nav>
+
+      </article>
+
+      <!-- Table of Contents -->
+      <aside class="toc" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#create-a-mysql-database">Create a MySQL Database</a></li>
+          <li><a href="#create-a-database-user">Create a Database User</a></li>
+          <li><a href="#add-user-to-database">Add User to Database</a></li>
+          <li><a href="#phpmyadmin">phpMyAdmin</a></li>
+          <li><a href="#database-reference-table">Database Reference Table</a></li>
+          <li><a href="#delete-a-database">Delete a Database</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="docs-footer">
+      <span>© 2024 cPanel, L.L.C. Documentation compiled by <a href="#">Bit.af</a> for Aria Target.</span>
+      <span>cPanel &amp; WHM Version 132.0.24</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // Sidebar toggle (mobile)
+  const menuToggle = document.getElementById('menu-toggle');
+  const sidebar    = document.getElementById('sidebar');
+  const overlay    = document.getElementById('sidebar-overlay');
+
+  menuToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('visible');
+  });
+
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('visible');
+  });
+
+  // Collapsible nav sections
+  document.querySelectorAll('.nav-section-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('.nav-sub-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+</script>
+</body>
+</html>

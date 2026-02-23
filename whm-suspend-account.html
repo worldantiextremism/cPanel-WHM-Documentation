@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suspend &amp; Unsuspend Accounts — cPanel &amp; WHM Documentation</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="layout">
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚙️</div>
+        <div>
+          <strong>cPanel &amp; WHM</strong>
+          <small>Version 132.0.24</small>
+        </div>
+      </a>
+    </div>
+
+    <div class="sidebar-search">
+      <input type="text" class="search-input" placeholder="Search documentation…" aria-label="Search">
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Documentation navigation">
+
+      <!-- Getting Started -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-start">
+          Getting Started <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-start">
+          <li><a href="index.html" class="nav-link">Introduction</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- cPanel -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-cpanel">
+          cPanel <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-cpanel">
+
+          <!-- Email -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-email">
+              📧 Email <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-email">
+              <li><a href="email-accounts.html" class="nav-sub-link">Email Accounts</a></li>
+              <li><a href="email-forwarders.html" class="nav-sub-link">Email Forwarders</a></li>
+              <li><a href="spam-filters.html" class="nav-sub-link">Spam Filters</a></li>
+            </ul>
+          </li>
+
+          <!-- Files -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-files">
+              📁 Files <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-files">
+              <li><a href="file-manager.html" class="nav-sub-link">File Manager</a></li>
+              <li><a href="ftp-accounts.html" class="nav-sub-link">FTP Accounts</a></li>
+              <li><a href="backup-restore.html" class="nav-sub-link">Backup &amp; Restore</a></li>
+            </ul>
+          </li>
+
+          <!-- Databases -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-db">
+              🗄️ Databases <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-db">
+              <li><a href="database-management.html" class="nav-sub-link">MySQL Databases</a></li>
+            </ul>
+          </li>
+
+          <!-- Security -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-security">
+              🔒 Security <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-security">
+              <li><a href="ssl-tls.html" class="nav-sub-link">SSL/TLS Manager</a></li>
+            </ul>
+          </li>
+
+          <!-- Domains -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-domains">
+              🌐 Domains <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-domains">
+              <li><a href="dns-zone-editor.html" class="nav-sub-link">DNS Zone Editor</a></li>
+            </ul>
+          </li>
+
+          <!-- Advanced -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-advanced">
+              ⚙️ Advanced <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-advanced">
+              <li><a href="cron-jobs.html" class="nav-sub-link">Cron Jobs</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- WHM -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-whm">
+          WHM <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-whm">
+
+          <!-- Account Management -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-whm-accounts">
+              👥 Account Management <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-whm-accounts">
+              <li><a href="whm-create-account.html" class="nav-sub-link">Create Account</a></li>
+              <li><a href="whm-suspend-account.html" class="nav-sub-link active">Suspend Account</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+    </nav>
+  </aside>
+  <!-- ===== END SIDEBAR ===== -->
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+      <div class="topbar-breadcrumb">
+        <span>WHM</span>
+        <span class="arrow">→</span>
+        <span>Account Management</span>
+        <span class="arrow">→</span>
+        <span class="current">Suspend Account</span>
+      </div>
+      <span class="topbar-badge">v132.0.24</span>
+    </header>
+
+    <div class="content-wrapper">
+      <article class="content">
+
+        <header class="page-header">
+          <div class="page-category">WHM — Account Management</div>
+          <h1 class="page-title">Suspend &amp; Unsuspend Accounts</h1>
+          <p class="page-subtitle">
+            Temporarily disable or re-enable a cPanel hosting account from WHM without deleting its data.
+          </p>
+          <div class="page-meta">
+            <span>📅 Updated for v132.0.24</span>
+            <span>⏱ 4 min read</span>
+            <span class="badge badge-orange">WHM</span>
+          </div>
+        </header>
+
+        <!-- Video placeholder -->
+        <div class="video-placeholder">
+          <div class="video-play-btn" role="button" aria-label="Play video">▶</div>
+          <div class="video-title">Suspending and Unsuspending Accounts in WHM</div>
+          <div class="video-subtitle">WHM · ~5 minutes</div>
+          <div class="video-badge">📺 Tutorial Video</div>
+        </div>
+
+        <h2 id="why-suspend">Why Suspend an Account?</h2>
+        <p>There are several common situations where suspending a cPanel account is the appropriate action:</p>
+        <ul>
+          <li><strong>Non-payment</strong> — the account holder has an outstanding invoice.</li>
+          <li><strong>Terms of service violations</strong> — the account is hosting prohibited content or activities.</li>
+          <li><strong>Security incidents</strong> — the account has been compromised and needs to be isolated.</li>
+          <li><strong>Account migration</strong> — temporarily disabling the account during a server transfer.</li>
+          <li><strong>Owner request</strong> — the account holder has requested a temporary pause.</li>
+        </ul>
+
+        <h2 id="suspend-an-account">Suspend a cPanel Account</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Log in to WHM</strong>
+              <p>Open your browser and navigate to <code>https://your-server-ip:2087</code>. Enter your root or reseller credentials and click <strong>Log In</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Navigate to Manage Account Suspension</strong>
+              <div class="ui-path">
+                <span>WHM</span>
+                <span class="arrow">→</span>
+                <span>Account Functions</span>
+                <span class="arrow">→</span>
+                <span>Manage Account Suspension</span>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Find the account</strong>
+              <p>Type the username or domain in the search box. Once located, click the <strong>Suspend</strong> button next to the account.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <strong>Enter a suspension reason (optional)</strong>
+              <p>Optionally enter a <strong>Suspension Reason</strong> that will be shown to the account owner — for example: <em>"Non-payment - Invoice #1234"</em>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <strong>Confirm the suspension</strong>
+              <p>Click <strong>Suspend</strong> to confirm. The account is suspended immediately.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h2 id="what-happens-when-suspended">What Happens When an Account is Suspended?</h2>
+        <ul>
+          <li><strong>cPanel login is disabled</strong> — the user sees a "This account has been suspended" message.</li>
+          <li><strong>Website shows a suspension notice</strong> — visitors to the domain see the suspension page.</li>
+          <li><strong>Email sending is blocked</strong> — incoming emails may still be received depending on server configuration.</li>
+          <li><strong>FTP access is disabled</strong> — FTP connections are rejected.</li>
+          <li><strong>Cron jobs stop running</strong> — all scheduled tasks are paused.</li>
+          <li><strong>Data is preserved intact</strong> — all files, databases, and email are retained on disk.</li>
+        </ul>
+
+        <div class="callout info">
+          <span class="callout-icon">ℹ️</span>
+          <p><strong>Note:</strong> Suspended accounts continue to use disk space. If you need to free up resources, you must terminate the account (<strong>WHM &gt; Terminate an Account</strong>) after exporting any data.</p>
+        </div>
+
+        <h2 id="unsuspend-an-account">Unsuspend a cPanel Account</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Log in to WHM</strong>
+              <p>Navigate to <code>https://your-server-ip:2087</code> and log in.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Navigate to Manage Account Suspension</strong>
+              <div class="ui-path">
+                <span>WHM</span>
+                <span class="arrow">→</span>
+                <span>Account Functions</span>
+                <span class="arrow">→</span>
+                <span>Manage Account Suspension</span>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Find the suspended account</strong>
+              <p>Suspended accounts are shown with a <strong>Suspended</strong> badge. Locate the account and click <strong>Unsuspend</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <strong>Confirm restoration</strong>
+              <p>The account is immediately restored — website, email, and cPanel access return to normal without any further action required.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="callout success">
+          <span class="callout-icon">✅</span>
+          <p><strong>Instant restoration:</strong> Unsuspension is immediate. Once you click Unsuspend, the account owner regains full access within seconds.</p>
+        </div>
+
+        <h2 id="bulk-suspend">Bulk Suspend / Unsuspend</h2>
+        <p>
+          WHM supports bulk suspension and unsuspension actions directly from the <strong>Account List</strong> page
+          (<strong>WHM &gt; Account Information &gt; List Accounts</strong>). Select multiple accounts using the
+          checkboxes, then choose the desired action from the bulk actions dropdown. This is useful when managing
+          large numbers of accounts simultaneously, such as during a maintenance window or after a policy enforcement event.
+        </p>
+
+        <h2 id="suspension-vs-termination">Suspension vs. Termination</h2>
+        <table class="docs-table">
+          <thead>
+            <tr>
+              <th>Action</th>
+              <th>Data Preserved</th>
+              <th>Reversible</th>
+              <th>Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Suspend</td>
+              <td>✅ Yes</td>
+              <td>✅ Yes</td>
+              <td>Temporary disable (non-payment, investigation)</td>
+            </tr>
+            <tr>
+              <td>Unsuspend</td>
+              <td>✅ Yes</td>
+              <td>N/A</td>
+              <td>Restore a suspended account</td>
+            </tr>
+            <tr>
+              <td>Terminate</td>
+              <td>❌ No (permanent)</td>
+              <td>❌ No</td>
+              <td>Permanently close an account</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout danger">
+          <span class="callout-icon">🚨</span>
+          <p><strong>Danger:</strong> Account termination permanently deletes all files, databases, emails, and DNS zones. There is no undo. Always export a backup before terminating.</p>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- Page Navigation -->
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="whm-create-account.html" class="page-nav-btn prev">
+            <span class="nav-arrow">←</span>
+            <div class="nav-info">
+              <span class="nav-label">Previous</span>
+              <span class="nav-title">Create Account</span>
+            </div>
+          </a>
+          <span></span>
+        </nav>
+
+      </article>
+
+      <!-- Table of Contents -->
+      <aside class="toc" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#why-suspend">Why Suspend an Account?</a></li>
+          <li><a href="#suspend-an-account">Suspend a cPanel Account</a></li>
+          <li><a href="#what-happens-when-suspended">What Happens When Suspended?</a></li>
+          <li><a href="#unsuspend-an-account">Unsuspend a cPanel Account</a></li>
+          <li><a href="#bulk-suspend">Bulk Suspend / Unsuspend</a></li>
+          <li><a href="#suspension-vs-termination">Suspension vs. Termination</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="docs-footer">
+      <span>© 2024 cPanel, L.L.C. Documentation compiled by <a href="#">Bit.af</a> for Aria Target.</span>
+      <span>cPanel &amp; WHM Version 132.0.24</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // Sidebar toggle (mobile)
+  const menuToggle = document.getElementById('menu-toggle');
+  const sidebar    = document.getElementById('sidebar');
+  const overlay    = document.getElementById('sidebar-overlay');
+
+  menuToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('visible');
+  });
+
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('visible');
+  });
+
+  // Collapsible nav sections
+  document.querySelectorAll('.nav-section-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('.nav-sub-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+</script>
+</body>
+</html>
