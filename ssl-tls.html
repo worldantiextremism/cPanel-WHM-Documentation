@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSL/TLS Manager — cPanel &amp; WHM Documentation</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="layout">
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚙️</div>
+        <div>
+          <strong>cPanel &amp; WHM</strong>
+          <small>Version 132.0.24</small>
+        </div>
+      </a>
+    </div>
+
+    <div class="sidebar-search">
+      <input type="text" class="search-input" placeholder="Search documentation…" aria-label="Search">
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Documentation navigation">
+
+      <!-- Getting Started -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-start">
+          Getting Started <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-start">
+          <li><a href="index.html" class="nav-link">Introduction</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- cPanel -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-cpanel">
+          cPanel <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-cpanel">
+
+          <!-- Email -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-email">
+              📧 Email <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-email">
+              <li><a href="email-accounts.html" class="nav-sub-link">Email Accounts</a></li>
+              <li><a href="email-forwarders.html" class="nav-sub-link">Email Forwarders</a></li>
+              <li><a href="spam-filters.html" class="nav-sub-link">Spam Filters</a></li>
+            </ul>
+          </li>
+
+          <!-- Files -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-files">
+              📁 Files <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-files">
+              <li><a href="file-manager.html" class="nav-sub-link">File Manager</a></li>
+              <li><a href="ftp-accounts.html" class="nav-sub-link">FTP Accounts</a></li>
+              <li><a href="backup-restore.html" class="nav-sub-link">Backup &amp; Restore</a></li>
+            </ul>
+          </li>
+
+          <!-- Databases -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-db">
+              🗄️ Databases <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-db">
+              <li><a href="database-management.html" class="nav-sub-link">MySQL Databases</a></li>
+            </ul>
+          </li>
+
+          <!-- Security -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-security">
+              🔒 Security <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-security">
+              <li><a href="ssl-tls.html" class="nav-sub-link active">SSL/TLS Manager</a></li>
+            </ul>
+          </li>
+
+          <!-- Domains -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-domains">
+              🌐 Domains <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-domains">
+              <li><a href="dns-zone-editor.html" class="nav-sub-link">DNS Zone Editor</a></li>
+            </ul>
+          </li>
+
+          <!-- Advanced -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-advanced">
+              ⚙️ Advanced <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-advanced">
+              <li><a href="cron-jobs.html" class="nav-sub-link">Cron Jobs</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- WHM -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-whm">
+          WHM <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-whm">
+
+          <!-- Account Management -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-whm-accounts">
+              👥 Account Management <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-whm-accounts">
+              <li><a href="whm-create-account.html" class="nav-sub-link">Create Account</a></li>
+              <li><a href="whm-suspend-account.html" class="nav-sub-link">Suspend Account</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+    </nav>
+  </aside>
+  <!-- ===== END SIDEBAR ===== -->
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+      <div class="topbar-breadcrumb">
+        <span>cPanel</span>
+        <span class="arrow">→</span>
+        <span>Security</span>
+        <span class="arrow">→</span>
+        <span class="current">SSL/TLS Manager</span>
+      </div>
+      <span class="topbar-badge">v132.0.24</span>
+    </header>
+
+    <div class="content-wrapper">
+      <article class="content">
+
+        <header class="page-header">
+          <div class="page-category">cPanel — Security</div>
+          <h1 class="page-title">SSL/TLS Manager</h1>
+          <p class="page-subtitle">
+            Install, manage, and renew SSL/TLS certificates to secure your website with HTTPS.
+          </p>
+          <div class="page-meta">
+            <span>📅 Updated for v132.0.24</span>
+            <span>⏱ 9 min read</span>
+            <span class="badge badge-green">Beginner Friendly</span>
+          </div>
+        </header>
+
+        <!-- Video placeholder -->
+        <div class="video-placeholder">
+          <div class="video-play-btn" role="button" aria-label="Play video">▶</div>
+          <div class="video-title">Installing SSL Certificates in cPanel</div>
+          <div class="video-subtitle">Security · ~9 minutes</div>
+          <div class="video-badge">📺 Tutorial Video</div>
+        </div>
+
+        <h2 id="why-ssl-tls-matters">Why SSL/TLS Matters</h2>
+        <p>
+          SSL/TLS certificates encrypt the connection between your visitors' browsers and your web
+          server. When a certificate is installed and valid, your site is served over
+          <strong>HTTPS</strong> and visitors see a padlock icon in their browser's address bar.
+        </p>
+        <p>
+          Beyond encrypting data in transit, HTTPS provides three additional benefits:
+        </p>
+        <ul>
+          <li><strong>SEO ranking</strong> — Google gives a ranking boost to HTTPS sites.</li>
+          <li><strong>Visitor trust</strong> — The padlock signals that your site is legitimate
+          and that form submissions (logins, payments) are protected.</li>
+          <li><strong>Browser compatibility</strong> — Modern browsers flag HTTP sites as
+          "Not Secure", which can deter visitors.</li>
+        </ul>
+
+        <h2 id="install-free-lets-encrypt">Install a Free Let's Encrypt SSL Certificate</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Log in to cPanel and go to SSL/TLS Status</strong>
+              <p>Log in to your cPanel account, then navigate to the <strong>Security</strong>
+              section and click <strong>SSL/TLS Status</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Open SSL/TLS Status</strong>
+              <div class="ui-path">
+                <span>cPanel</span>
+                <span class="arrow">→</span>
+                <span>Security</span>
+                <span class="arrow">→</span>
+                <span>SSL/TLS Status</span>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Run AutoSSL for your domain</strong>
+              <p>Find your domain in the list. If the status shows <strong>Self-Signed</strong>
+              or <strong>Expired</strong>, click <strong>Run AutoSSL</strong> to request a
+              new certificate.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <strong>Wait for the certificate to be issued</strong>
+              <p>cPanel will automatically contact Let's Encrypt and issue a certificate.
+              This may take 1–2 minutes.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <strong>Verify the certificate status</strong>
+              <p>Confirm the status shows <strong>AutoSSL Domain Validated</strong> and a
+              green padlock icon next to your domain.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="callout success">
+          <span class="callout-icon">✅</span>
+          <p>AutoSSL runs automatically every day. If a certificate is about to expire,
+          cPanel renews it without manual intervention.</p>
+        </div>
+
+        <h2 id="install-custom-ssl">Install a Custom / Third-Party SSL Certificate</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Obtain your certificate files</strong>
+              <p>Purchase and download your SSL certificate from your provider. You will need
+              three files: the certificate (<code>.crt</code>), the private key
+              (<code>.key</code>), and the CA bundle (<code>.ca-bundle</code>).</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Log in to cPanel and go to SSL/TLS</strong>
+              <p>Navigate to the <strong>Security</strong> section and click
+              <strong>SSL/TLS</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Open "Manage SSL sites"</strong>
+              <p>Under the heading <em>Install and Manage SSL for your site (HTTPS)</em>,
+              click <strong>Manage SSL sites</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <strong>Select your domain</strong>
+              <p>Choose the target domain from the <strong>Domain</strong> dropdown menu.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <strong>Paste your certificate files</strong>
+              <p>Paste the contents of each file into the corresponding text areas:
+              <strong>Certificate (CRT)</strong>, <strong>Private Key (KEY)</strong>, and
+              <strong>Certificate Authority Bundle (CABUNDLE)</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">6</div>
+            <div class="step-content">
+              <strong>Click "Install Certificate"</strong>
+              <p>Click <strong>Install Certificate</strong>. cPanel will apply the certificate
+              and confirm successful installation.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h2 id="force-https-redirect">Force HTTPS Redirect</h2>
+        <p>
+          After installing an SSL certificate, redirect all HTTP traffic to HTTPS so visitors
+          always use the secure version of your site.
+        </p>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Use the cPanel toggle (easiest method)</strong>
+              <p>In cPanel, go to <strong>Domains &gt; SSL/TLS Redirect</strong>. Toggle the
+              switch next to your domain to <strong>On</strong> and click
+              <strong>Update</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Alternative: add an .htaccess redirect rule</strong>
+              <p>Open <strong>File Manager</strong>, navigate to your
+              <code>public_html</code> directory, and add the following lines to your
+              <code>.htaccess</code> file:</p>
+              <pre><code>RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]</code></pre>
+            </div>
+          </li>
+        </ol>
+
+        <h2 id="ssl-certificate-types">SSL Certificate Types</h2>
+        <table class="docs-table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Issued By</th>
+              <th>Cost</th>
+              <th>Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Let's Encrypt (AutoSSL)</td>
+              <td>Let's Encrypt CA</td>
+              <td>Free</td>
+              <td>Personal sites, blogs, small businesses</td>
+            </tr>
+            <tr>
+              <td>Domain Validated (DV)</td>
+              <td>Commercial CA</td>
+              <td>Paid</td>
+              <td>Standard websites</td>
+            </tr>
+            <tr>
+              <td>Organization Validated (OV)</td>
+              <td>Commercial CA</td>
+              <td>Paid</td>
+              <td>Business websites</td>
+            </tr>
+            <tr>
+              <td>Extended Validation (EV)</td>
+              <td>Commercial CA</td>
+              <td>Paid ($$)</td>
+              <td>E-commerce, banking</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout warning">
+          <span class="callout-icon">⚠️</span>
+          <p>After installing an SSL certificate, test your site at
+          <strong>https://www.ssllabs.com/ssltest/</strong> to verify correct installation
+          and configuration.</p>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- Page Navigation -->
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="database-management.html" class="page-nav-btn prev">
+            <span class="nav-arrow">←</span>
+            <div class="nav-info">
+              <span class="nav-label">Previous</span>
+              <span class="nav-title">MySQL Databases</span>
+            </div>
+          </a>
+          <a href="dns-zone-editor.html" class="page-nav-btn next">
+            <div class="nav-info">
+              <span class="nav-label">Next</span>
+              <span class="nav-title">DNS Zone Editor</span>
+            </div>
+            <span class="nav-arrow">→</span>
+          </a>
+        </nav>
+
+      </article>
+
+      <!-- Table of Contents -->
+      <aside class="toc" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#why-ssl-tls-matters">Why SSL/TLS Matters</a></li>
+          <li><a href="#install-free-lets-encrypt">Install Let's Encrypt (AutoSSL)</a></li>
+          <li><a href="#install-custom-ssl">Install a Custom Certificate</a></li>
+          <li><a href="#force-https-redirect">Force HTTPS Redirect</a></li>
+          <li><a href="#ssl-certificate-types">SSL Certificate Types</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="docs-footer">
+      <span>© 2024 cPanel, L.L.C. Documentation compiled by <a href="#">Bit.af</a> for Aria Target.</span>
+      <span>cPanel &amp; WHM Version 132.0.24</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // Sidebar toggle (mobile)
+  const menuToggle = document.getElementById('menu-toggle');
+  const sidebar    = document.getElementById('sidebar');
+  const overlay    = document.getElementById('sidebar-overlay');
+
+  menuToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('visible');
+  });
+
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('visible');
+  });
+
+  // Collapsible nav sections
+  document.querySelectorAll('.nav-section-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('.nav-sub-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+</script>
+</body>
+</html>

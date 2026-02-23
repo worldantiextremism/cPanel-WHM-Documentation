@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DNS Zone Editor — cPanel &amp; WHM Documentation</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="layout">
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚙️</div>
+        <div>
+          <strong>cPanel &amp; WHM</strong>
+          <small>Version 132.0.24</small>
+        </div>
+      </a>
+    </div>
+
+    <div class="sidebar-search">
+      <input type="text" class="search-input" placeholder="Search documentation…" aria-label="Search">
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Documentation navigation">
+
+      <!-- Getting Started -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-start">
+          Getting Started <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-start">
+          <li><a href="index.html" class="nav-link">Introduction</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- cPanel -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-cpanel">
+          cPanel <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-cpanel">
+
+          <!-- Email -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-email">
+              📧 Email <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-email">
+              <li><a href="email-accounts.html" class="nav-sub-link">Email Accounts</a></li>
+              <li><a href="email-forwarders.html" class="nav-sub-link">Email Forwarders</a></li>
+              <li><a href="spam-filters.html" class="nav-sub-link">Spam Filters</a></li>
+            </ul>
+          </li>
+
+          <!-- Files -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-files">
+              📁 Files <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-files">
+              <li><a href="file-manager.html" class="nav-sub-link">File Manager</a></li>
+              <li><a href="ftp-accounts.html" class="nav-sub-link">FTP Accounts</a></li>
+              <li><a href="backup-restore.html" class="nav-sub-link">Backup &amp; Restore</a></li>
+            </ul>
+          </li>
+
+          <!-- Databases -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-db">
+              🗄️ Databases <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-db">
+              <li><a href="database-management.html" class="nav-sub-link">MySQL Databases</a></li>
+            </ul>
+          </li>
+
+          <!-- Security -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-security">
+              🔒 Security <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-security">
+              <li><a href="ssl-tls.html" class="nav-sub-link">SSL/TLS Manager</a></li>
+            </ul>
+          </li>
+
+          <!-- Domains -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-domains">
+              🌐 Domains <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-domains">
+              <li><a href="dns-zone-editor.html" class="nav-sub-link active">DNS Zone Editor</a></li>
+            </ul>
+          </li>
+
+          <!-- Advanced -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-advanced">
+              ⚙️ Advanced <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-advanced">
+              <li><a href="cron-jobs.html" class="nav-sub-link">Cron Jobs</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- WHM -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-whm">
+          WHM <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-whm">
+
+          <!-- Account Management -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-whm-accounts">
+              👥 Account Management <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-whm-accounts">
+              <li><a href="whm-create-account.html" class="nav-sub-link">Create Account</a></li>
+              <li><a href="whm-suspend-account.html" class="nav-sub-link">Suspend Account</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+    </nav>
+  </aside>
+  <!-- ===== END SIDEBAR ===== -->
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+      <div class="topbar-breadcrumb">
+        <span>cPanel</span>
+        <span class="arrow">→</span>
+        <span>Domains</span>
+        <span class="arrow">→</span>
+        <span class="current">DNS Zone Editor</span>
+      </div>
+      <span class="topbar-badge">v132.0.24</span>
+    </header>
+
+    <div class="content-wrapper">
+      <article class="content">
+
+        <header class="page-header">
+          <div class="page-category">cPanel — Domains</div>
+          <h1 class="page-title">DNS Zone Editor</h1>
+          <p class="page-subtitle">
+            Add, edit, and delete DNS records to control how your domain routes traffic for websites,
+            email, and services.
+          </p>
+          <div class="page-meta">
+            <span>📅 Updated for v132.0.24</span>
+            <span>⏱ 8 min read</span>
+            <span class="badge badge-green">Beginner Friendly</span>
+          </div>
+        </header>
+
+        <!-- Video placeholder -->
+        <div class="video-placeholder">
+          <div class="video-play-btn" role="button" aria-label="Play video">▶</div>
+          <div class="video-title">Managing DNS Records in cPanel</div>
+          <div class="video-subtitle">Domains · ~8 minutes</div>
+          <div class="video-badge">📺 Tutorial Video</div>
+        </div>
+
+        <h2 id="what-is-dns">What is DNS?</h2>
+        <p>
+          DNS (Domain Name System) is the internet's phone book. It translates human-readable domain
+          names (like <code>yourdomain.com</code>) into IP addresses that servers can route traffic
+          to. Each domain has a set of DNS records stored in a <strong>zone file</strong> that
+          controls where different types of traffic are directed.
+        </p>
+        <p>
+          Common record types include <strong>A records</strong> (pointing a domain to an IP
+          address), <strong>MX records</strong> (directing email to the correct mail server),
+          and <strong>CNAME records</strong> (creating aliases from one domain to another).
+        </p>
+
+        <div class="callout info">
+          <span class="callout-icon">ℹ️</span>
+          <p>DNS changes can take <strong>24–48 hours</strong> to fully propagate worldwide,
+          though most updates are visible within a few hours.</p>
+        </div>
+
+        <h2 id="access-dns-zone-editor">Access the DNS Zone Editor</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Log in to cPanel and go to Zone Editor</strong>
+              <p>Log in to your cPanel account, then navigate to the <strong>Domains</strong>
+              section and click <strong>Zone Editor</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Open the Zone Editor</strong>
+              <div class="ui-path">
+                <span>cPanel</span>
+                <span class="arrow">→</span>
+                <span>Domains</span>
+                <span class="arrow">→</span>
+                <span>Zone Editor</span>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Click "Manage" next to your domain</strong>
+              <p>The Zone Editor lists all domains on your account. Click the
+              <strong>Manage</strong> button next to the domain whose DNS you want to edit.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h2 id="common-dns-record-types">Common DNS Record Types</h2>
+        <table class="docs-table">
+          <thead>
+            <tr>
+              <th>Record Type</th>
+              <th>Purpose</th>
+              <th>Example Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>A</strong></td>
+              <td>Maps domain to IPv4 address</td>
+              <td><code>198.51.100.1</code></td>
+            </tr>
+            <tr>
+              <td><strong>AAAA</strong></td>
+              <td>Maps domain to IPv6 address</td>
+              <td><code>2001:db8::1</code></td>
+            </tr>
+            <tr>
+              <td><strong>CNAME</strong></td>
+              <td>Alias pointing to another domain</td>
+              <td><code>shop.yourdomain.com → yourdomain.myshopify.com</code></td>
+            </tr>
+            <tr>
+              <td><strong>MX</strong></td>
+              <td>Mail server for the domain</td>
+              <td><code>mail.yourdomain.com</code> (Priority 10)</td>
+            </tr>
+            <tr>
+              <td><strong>TXT</strong></td>
+              <td>Text data (SPF, DKIM, domain verification)</td>
+              <td><code>"v=spf1 include:mailprovider.com ~all"</code></td>
+            </tr>
+            <tr>
+              <td><strong>NS</strong></td>
+              <td>Name servers for the domain</td>
+              <td><code>ns1.host.com</code></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="add-an-a-record">Add an A Record</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Click "+ Add Record" and select "A Record"</strong>
+              <p>In the Zone Editor for your domain, click <strong>+ Add Record</strong> and
+              choose <strong>A Record</strong> from the dropdown.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Enter the Name (subdomain)</strong>
+              <p>In the <strong>Name</strong> field, enter the subdomain you want to point
+              (e.g., <code>app.yourdomain.com</code>). To point the root domain, enter
+              <code>@</code> or leave it blank.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Enter the IP address</strong>
+              <p>In the <strong>Address</strong> field, type the IPv4 address the subdomain
+              should resolve to (e.g., <code>198.51.100.42</code>).</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <strong>Click "Add Record"</strong>
+              <p>Click <strong>Add Record</strong> to save. The new A record will appear in
+              the zone list immediately.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h2 id="add-an-mx-record">Add an MX Record</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Click "+ Add Record" and select "MX Record"</strong>
+              <p>In the Zone Editor, click <strong>+ Add Record</strong> and select
+              <strong>MX Record</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Set the priority</strong>
+              <p>Enter a <strong>Priority</strong> value. Lower numbers have higher priority
+              (e.g., <code>10</code> for a primary mail server,
+              <code>20</code> for a backup).</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Enter the mail server hostname</strong>
+              <p>In the <strong>Destination</strong> field, enter the mail server hostname
+              provided by your mail service (e.g.,
+              <code>aspmx.l.google.com</code> for Google Workspace).</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <strong>Click "Add Record"</strong>
+              <p>Click <strong>Add Record</strong> to save the MX record. Add additional MX
+              records for backup mail servers if required by your provider.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h2 id="add-a-txt-record-spf">Add a TXT Record (SPF)</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Click "+ Add Record" and select "TXT Record"</strong>
+              <p>In the Zone Editor, click <strong>+ Add Record</strong> and choose
+              <strong>TXT Record</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Set the Name to your root domain</strong>
+              <p>Enter <code>@</code> or your domain name (e.g., <code>yourdomain.com.</code>)
+              in the <strong>Name</strong> field to apply SPF to your root domain.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Paste the SPF value and save</strong>
+              <p>Paste your SPF record string into the <strong>TXT Data</strong> field
+              (e.g., <code>"v=spf1 include:mailprovider.com ~all"</code>) and click
+              <strong>Add Record</strong>.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="callout warning">
+          <span class="callout-icon">⚠️</span>
+          <p><strong>Do not delete NS or SOA records</strong> — these are essential for your domain
+          to function. If you accidentally delete an NS record, contact your hosting support
+          immediately.</p>
+        </div>
+
+        <h2 id="delete-a-dns-record">Delete a DNS Record</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Locate the record in the zone list</strong>
+              <p>In the Zone Editor, scroll through the list to find the record you want
+              to remove. Use the <strong>Type</strong> filter or search if needed.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Click "Delete" and confirm</strong>
+              <p>Click the <strong>Delete</strong> link next to the record. Confirm the
+              deletion when prompted. The record is removed immediately from the zone file.</p>
+            </div>
+          </li>
+        </ol>
+
+        <hr class="section-divider">
+
+        <!-- Page Navigation -->
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="ssl-tls.html" class="page-nav-btn prev">
+            <span class="nav-arrow">←</span>
+            <div class="nav-info">
+              <span class="nav-label">Previous</span>
+              <span class="nav-title">SSL/TLS Manager</span>
+            </div>
+          </a>
+          <a href="cron-jobs.html" class="page-nav-btn next">
+            <div class="nav-info">
+              <span class="nav-label">Next</span>
+              <span class="nav-title">Cron Jobs</span>
+            </div>
+            <span class="nav-arrow">→</span>
+          </a>
+        </nav>
+
+      </article>
+
+      <!-- Table of Contents -->
+      <aside class="toc" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#what-is-dns">What is DNS?</a></li>
+          <li><a href="#access-dns-zone-editor">Access the DNS Zone Editor</a></li>
+          <li><a href="#common-dns-record-types">Common DNS Record Types</a></li>
+          <li><a href="#add-an-a-record">Add an A Record</a></li>
+          <li><a href="#add-an-mx-record">Add an MX Record</a></li>
+          <li><a href="#add-a-txt-record-spf">Add a TXT Record (SPF)</a></li>
+          <li><a href="#delete-a-dns-record">Delete a DNS Record</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="docs-footer">
+      <span>© 2024 cPanel, L.L.C. Documentation compiled by <a href="#">Bit.af</a> for Aria Target.</span>
+      <span>cPanel &amp; WHM Version 132.0.24</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // Sidebar toggle (mobile)
+  const menuToggle = document.getElementById('menu-toggle');
+  const sidebar    = document.getElementById('sidebar');
+  const overlay    = document.getElementById('sidebar-overlay');
+
+  menuToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('visible');
+  });
+
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('visible');
+  });
+
+  // Collapsible nav sections
+  document.querySelectorAll('.nav-section-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('.nav-sub-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+</script>
+</body>
+</html>

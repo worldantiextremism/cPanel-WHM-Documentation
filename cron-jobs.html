@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cron Jobs — cPanel &amp; WHM Documentation</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="layout">
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚙️</div>
+        <div>
+          <strong>cPanel &amp; WHM</strong>
+          <small>Version 132.0.24</small>
+        </div>
+      </a>
+    </div>
+
+    <div class="sidebar-search">
+      <input type="text" class="search-input" placeholder="Search documentation…" aria-label="Search">
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Documentation navigation">
+
+      <!-- Getting Started -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-start">
+          Getting Started <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-start">
+          <li><a href="index.html" class="nav-link">Introduction</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- cPanel -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-cpanel">
+          cPanel <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-cpanel">
+
+          <!-- Email -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-email">
+              📧 Email <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-email">
+              <li><a href="email-accounts.html" class="nav-sub-link">Email Accounts</a></li>
+              <li><a href="email-forwarders.html" class="nav-sub-link">Email Forwarders</a></li>
+              <li><a href="spam-filters.html" class="nav-sub-link">Spam Filters</a></li>
+            </ul>
+          </li>
+
+          <!-- Files -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-files">
+              📁 Files <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-files">
+              <li><a href="file-manager.html" class="nav-sub-link">File Manager</a></li>
+              <li><a href="ftp-accounts.html" class="nav-sub-link">FTP Accounts</a></li>
+              <li><a href="backup-restore.html" class="nav-sub-link">Backup &amp; Restore</a></li>
+            </ul>
+          </li>
+
+          <!-- Databases -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-db">
+              🗄️ Databases <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-db">
+              <li><a href="database-management.html" class="nav-sub-link">MySQL Databases</a></li>
+            </ul>
+          </li>
+
+          <!-- Security -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-security">
+              🔒 Security <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-security">
+              <li><a href="ssl-tls.html" class="nav-sub-link">SSL/TLS Manager</a></li>
+            </ul>
+          </li>
+
+          <!-- Domains -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-domains">
+              🌐 Domains <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-domains">
+              <li><a href="dns-zone-editor.html" class="nav-sub-link">DNS Zone Editor</a></li>
+            </ul>
+          </li>
+
+          <!-- Advanced -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-advanced">
+              ⚙️ Advanced <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-advanced">
+              <li><a href="cron-jobs.html" class="nav-sub-link active">Cron Jobs</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- WHM -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-whm">
+          WHM <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-whm">
+
+          <!-- Account Management -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-whm-accounts">
+              👥 Account Management <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-whm-accounts">
+              <li><a href="whm-create-account.html" class="nav-sub-link">Create Account</a></li>
+              <li><a href="whm-suspend-account.html" class="nav-sub-link">Suspend Account</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+    </nav>
+  </aside>
+  <!-- ===== END SIDEBAR ===== -->
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+      <div class="topbar-breadcrumb">
+        <span>cPanel</span>
+        <span class="arrow">→</span>
+        <span>Advanced</span>
+        <span class="arrow">→</span>
+        <span class="current">Cron Jobs</span>
+      </div>
+      <span class="topbar-badge">v132.0.24</span>
+    </header>
+
+    <div class="content-wrapper">
+      <article class="content">
+
+        <header class="page-header">
+          <div class="page-category">cPanel — Advanced</div>
+          <h1 class="page-title">Cron Jobs</h1>
+          <p class="page-subtitle">
+            Schedule automated tasks to run at specific times — perfect for backups, maintenance
+            scripts, and periodic notifications.
+          </p>
+          <div class="page-meta">
+            <span>📅 Updated for v132.0.24</span>
+            <span>⏱ 6 min read</span>
+            <span class="badge badge-green">Beginner Friendly</span>
+          </div>
+        </header>
+
+        <!-- Video placeholder -->
+        <div class="video-placeholder">
+          <div class="video-play-btn" role="button" aria-label="Play video">▶</div>
+          <div class="video-title">Scheduling Cron Jobs in cPanel</div>
+          <div class="video-subtitle">Advanced · ~6 minutes</div>
+          <div class="video-badge">📺 Tutorial Video</div>
+        </div>
+
+        <h2 id="what-is-a-cron-job">What is a Cron Job?</h2>
+        <p>
+          A <strong>cron job</strong> is a scheduled task that runs automatically on the server
+          at a time interval you define. The name comes from the Unix <code>cron</code> daemon,
+          which reads a schedule file (called a <em>crontab</em>) and executes the listed commands
+          at the specified times.
+        </p>
+        <p>
+          Common uses for cron jobs include running database cleanup scripts, sending scheduled
+          email reports, renewing API tokens, generating sitemaps, and triggering application
+          background tasks such as queue processing.
+        </p>
+
+        <h2 id="cron-schedule-syntax">Cron Schedule Syntax</h2>
+        <p>
+          A cron expression consists of five time fields followed by the command to run:
+        </p>
+        <pre><code>* * * * * /usr/bin/php /home/username/public_html/cron.php
+│ │ │ │ │
+│ │ │ │ └── Day of Week  (0–7, 0 and 7 = Sunday)
+│ │ │ └──── Month        (1–12)
+│ │ └────── Day of Month (1–31)
+│ └──────── Hour         (0–23)
+└────────── Minute       (0–59)</code></pre>
+
+        <table class="docs-table">
+          <thead>
+            <tr>
+              <th>Schedule</th>
+              <th>Cron Expression</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Every minute</td>
+              <td><code>* * * * *</code></td>
+            </tr>
+            <tr>
+              <td>Every hour</td>
+              <td><code>0 * * * *</code></td>
+            </tr>
+            <tr>
+              <td>Every day at midnight</td>
+              <td><code>0 0 * * *</code></td>
+            </tr>
+            <tr>
+              <td>Every Monday at 9 am</td>
+              <td><code>0 9 * * 1</code></td>
+            </tr>
+            <tr>
+              <td>1st of every month at midnight</td>
+              <td><code>0 0 1 * *</code></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="create-a-cron-job">Create a Cron Job</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Log in to cPanel and go to Cron Jobs</strong>
+              <p>Log in to your cPanel account, then navigate to the <strong>Advanced</strong>
+              section and click <strong>Cron Jobs</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Open the Cron Jobs tool</strong>
+              <div class="ui-path">
+                <span>cPanel</span>
+                <span class="arrow">→</span>
+                <span>Advanced</span>
+                <span class="arrow">→</span>
+                <span>Cron Jobs</span>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Scroll to "Add New Cron Job"</strong>
+              <p>Scroll down the page to find the <strong>Add New Cron Job</strong> form.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <strong>Set the schedule</strong>
+              <p>Select a preset schedule from the <strong>Common Settings</strong> dropdown
+              (e.g., "Once Per Day") — cPanel will fill in the time fields automatically.
+              Alternatively, manually enter values in the
+              <strong>Minute</strong>, <strong>Hour</strong>, <strong>Day</strong>,
+              <strong>Month</strong>, and <strong>Weekday</strong> fields for a custom
+              schedule.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <strong>Enter the command and save</strong>
+              <p>In the <strong>Command</strong> field, enter the full path to your script
+              (e.g., <code>/usr/bin/php /home/user/public_html/cron.php</code>) and click
+              <strong>Add New Cron Job</strong>.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="callout info">
+          <span class="callout-icon">ℹ️</span>
+          <p>Always use the full path to your script and PHP binary
+          (e.g., <code>/usr/bin/php</code> instead of just <code>php</code>) to avoid
+          PATH issues in cron jobs.</p>
+        </div>
+
+        <h2 id="receive-cron-output-by-email">Receive Cron Output by Email</h2>
+        <p>
+          By default, cPanel sends any console output from your cron commands to the email
+          address associated with your cPanel account. You can customise this by setting the
+          <code>MAILTO</code> variable.
+        </p>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Set the cron notification email</strong>
+              <p>At the top of the <strong>Cron Jobs</strong> page, find the
+              <strong>Cron Email</strong> section. Enter the email address where you want
+              cron output to be sent and click <strong>Update Email</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Suppress email output (optional)</strong>
+              <p>To silence all cron output and prevent email notifications, append
+              <code>&gt;/dev/null 2&gt;&amp;1</code> to the end of your command:
+              <code>/usr/bin/php /home/user/public_html/cron.php &gt;/dev/null 2&gt;&amp;1</code></p>
+            </div>
+          </li>
+        </ol>
+
+        <h2 id="edit-or-delete-a-cron-job">Edit or Delete a Cron Job</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Locate the cron job in the "Current Cron Jobs" list</strong>
+              <p>Scroll down the <strong>Cron Jobs</strong> page to the
+              <strong>Current Cron Jobs</strong> table, which lists all scheduled jobs
+              for your account.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Edit or delete</strong>
+              <p>Click <strong>Edit</strong> to modify the schedule or command of an existing
+              job, or click <strong>Delete</strong> to remove it entirely. Confirm deletion
+              when prompted.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="callout warning">
+          <span class="callout-icon">⚠️</span>
+          <p>Test your script manually before scheduling it as a cron job. A buggy cron job
+          running every minute can quickly fill your server logs or cause unexpected issues.</p>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- Page Navigation -->
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="dns-zone-editor.html" class="page-nav-btn prev">
+            <span class="nav-arrow">←</span>
+            <div class="nav-info">
+              <span class="nav-label">Previous</span>
+              <span class="nav-title">DNS Zone Editor</span>
+            </div>
+          </a>
+          <a href="whm-create-account.html" class="page-nav-btn next">
+            <div class="nav-info">
+              <span class="nav-label">Next</span>
+              <span class="nav-title">Create Account (WHM)</span>
+            </div>
+            <span class="nav-arrow">→</span>
+          </a>
+        </nav>
+
+      </article>
+
+      <!-- Table of Contents -->
+      <aside class="toc" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#what-is-a-cron-job">What is a Cron Job?</a></li>
+          <li><a href="#cron-schedule-syntax">Cron Schedule Syntax</a></li>
+          <li><a href="#create-a-cron-job">Create a Cron Job</a></li>
+          <li><a href="#receive-cron-output-by-email">Receive Cron Output by Email</a></li>
+          <li><a href="#edit-or-delete-a-cron-job">Edit or Delete a Cron Job</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="docs-footer">
+      <span>© 2024 cPanel, L.L.C. Documentation compiled by <a href="#">Bit.af</a> for Aria Target.</span>
+      <span>cPanel &amp; WHM Version 132.0.24</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // Sidebar toggle (mobile)
+  const menuToggle = document.getElementById('menu-toggle');
+  const sidebar    = document.getElementById('sidebar');
+  const overlay    = document.getElementById('sidebar-overlay');
+
+  menuToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('visible');
+  });
+
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('visible');
+  });
+
+  // Collapsible nav sections
+  document.querySelectorAll('.nav-section-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('.nav-sub-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+</script>
+</body>
+</html>
