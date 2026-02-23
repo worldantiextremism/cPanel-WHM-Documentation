@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backup &amp; Restore — cPanel &amp; WHM Documentation</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="layout">
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚙️</div>
+        <div>
+          <strong>cPanel &amp; WHM</strong>
+          <small>Version 132.0.24</small>
+        </div>
+      </a>
+    </div>
+
+    <div class="sidebar-search">
+      <input type="text" class="search-input" placeholder="Search documentation…" aria-label="Search">
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Documentation navigation">
+
+      <!-- Getting Started -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-start">
+          Getting Started <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-start">
+          <li><a href="index.html" class="nav-link">Introduction</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- cPanel -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-cpanel">
+          cPanel <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-cpanel">
+
+          <!-- Email -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-email">
+              📧 Email <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-email">
+              <li><a href="email-accounts.html" class="nav-sub-link">Email Accounts</a></li>
+              <li><a href="email-forwarders.html" class="nav-sub-link">Email Forwarders</a></li>
+              <li><a href="spam-filters.html" class="nav-sub-link">Spam Filters</a></li>
+            </ul>
+          </li>
+
+          <!-- Files -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-files">
+              📁 Files <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-files">
+              <li><a href="file-manager.html" class="nav-sub-link">File Manager</a></li>
+              <li><a href="ftp-accounts.html" class="nav-sub-link">FTP Accounts</a></li>
+              <li><a href="backup-restore.html" class="nav-sub-link active">Backup &amp; Restore</a></li>
+            </ul>
+          </li>
+
+          <!-- Databases -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-db">
+              🗄️ Databases <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-db">
+              <li><a href="database-management.html" class="nav-sub-link">MySQL Databases</a></li>
+            </ul>
+          </li>
+
+          <!-- Security -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-security">
+              🔒 Security <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-security">
+              <li><a href="ssl-tls.html" class="nav-sub-link">SSL/TLS Manager</a></li>
+            </ul>
+          </li>
+
+          <!-- Domains -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-domains">
+              🌐 Domains <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-domains">
+              <li><a href="dns-zone-editor.html" class="nav-sub-link">DNS Zone Editor</a></li>
+            </ul>
+          </li>
+
+          <!-- Advanced -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-advanced">
+              ⚙️ Advanced <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-advanced">
+              <li><a href="cron-jobs.html" class="nav-sub-link">Cron Jobs</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- WHM -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-whm">
+          WHM <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-whm">
+
+          <!-- Account Management -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-whm-accounts">
+              👥 Account Management <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-whm-accounts">
+              <li><a href="whm-create-account.html" class="nav-sub-link">Create Account</a></li>
+              <li><a href="whm-suspend-account.html" class="nav-sub-link">Suspend Account</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+    </nav>
+  </aside>
+  <!-- ===== END SIDEBAR ===== -->
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+      <div class="topbar-breadcrumb">
+        <span>cPanel</span>
+        <span class="arrow">→</span>
+        <span>Files</span>
+        <span class="arrow">→</span>
+        <span class="current">Backup &amp; Restore</span>
+      </div>
+      <span class="topbar-badge">v132.0.24</span>
+    </header>
+
+    <div class="content-wrapper">
+      <article class="content">
+
+        <header class="page-header">
+          <div class="page-category">cPanel — Files</div>
+          <h1 class="page-title">Backup &amp; Restore</h1>
+          <p class="page-subtitle">
+            Download full or partial backups of your account and restore files, databases, or emails when needed.
+          </p>
+          <div class="page-meta">
+            <span>📅 Updated for v132.0.24</span>
+            <span>⏱ 8 min read</span>
+            <span class="badge badge-green">Beginner Friendly</span>
+          </div>
+        </header>
+
+        <!-- Video placeholder -->
+        <div class="video-placeholder">
+          <div class="video-play-btn" role="button" aria-label="Play video">▶</div>
+          <div class="video-title">cPanel Backup and Restore Guide</div>
+          <div class="video-subtitle">Files · ~8 minutes</div>
+          <div class="video-badge">📺 Tutorial Video</div>
+        </div>
+
+        <h2>Overview</h2>
+        <p>
+          cPanel provides two backup strategies to protect your hosting account data:
+        </p>
+        <ul>
+          <li>
+            <strong>Full Backup</strong> — A single compressed archive (<code>.tar.gz</code>) of
+            your entire account: all website files, MySQL databases, email accounts and forwarders,
+            and DNS zone files. Use a full backup when migrating your site to a new host or as a
+            comprehensive snapshot before major changes.
+          </li>
+          <li>
+            <strong>Partial Backup</strong> — Individual archives of specific components: your home
+            directory files, a single MySQL database, email forwarder rules, or email filter settings.
+            Use partial backups for targeted restores or when only one component has been affected.
+          </li>
+        </ul>
+
+        <h2>Download a Full Backup</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Log in to cPanel and go to Backup</strong>
+              <p>Log in to your cPanel account, then navigate to the <strong>Files</strong> section
+              and click <strong>Backup</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Locate "Download a Full Website Backup"</strong>
+              <p>On the Backup page, find the <strong>Full Backup</strong> section at the top.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Click "Download a Full Website Backup"</strong>
+              <p>Click the <strong>Download a Full Website Backup</strong> button to open the
+              backup generation form.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <strong>Choose destination and enter notification email</strong>
+              <p>Set the <strong>Backup Destination</strong> to <strong>Home Directory</strong>
+              to save the archive in your account. Enter your email address in the
+              <strong>Email Address</strong> field so cPanel can notify you when the backup
+              is ready.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <strong>Generate and download the backup</strong>
+              <p>Click <strong>Generate Backup</strong>. Depending on account size, generation may
+              take several minutes. Wait for the email notification, then return to the Backup page
+              or use File Manager to download the <code>.tar.gz</code> file to your local drive.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="ui-path">
+          <span>cPanel</span>
+          <span class="arrow">→</span>
+          <span>Files</span>
+          <span class="arrow">→</span>
+          <span>Backup</span>
+        </div>
+
+        <div class="callout info">
+          <span class="callout-icon">ℹ️</span>
+          <p>Full backups include your home directory, MySQL databases, email accounts and forwarders,
+          and DNS zone files. Store them off-server — on a local drive or cloud storage service — so
+          they are safe if the server itself experiences a failure.</p>
+        </div>
+
+        <h2>Restore from a Partial Backup</h2>
+        <p>
+          Partial backups let you restore one component at a time from a previously downloaded
+          archive. Navigate to <strong>Files &gt; Backup</strong> and scroll to the
+          <strong>Restore a Home Directory Backup</strong>, <strong>Restore a MySQL Database
+          Backup</strong>, <strong>Restore Email Forwarder Settings</strong>, or
+          <strong>Restore Email Filter Settings</strong> section as appropriate.
+        </p>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Select the component to restore</strong>
+              <p>Choose the relevant section on the Backup page: <em>Home Directory</em>,
+              <em>MySQL Database</em>, <em>Email Forwarders</em>, or <em>Email Filters</em>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Upload your backup file</strong>
+              <p>Click <strong>Choose File</strong>, select the partial backup archive from your
+              computer (<code>.tar.gz</code> for files/databases, <code>.csv</code> for forwarders),
+              then click <strong>Upload</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Confirm the restore</strong>
+              <p>cPanel will process the upload and display a confirmation message once the restore
+              is complete. Verify your site or email is functioning correctly afterward.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h2>Backup Wizard</h2>
+        <p>
+          For a guided, step-by-step experience, cPanel also provides the <strong>Backup Wizard</strong>
+          (accessible from <strong>Files &gt; Backup Wizard</strong>). It walks you through both
+          backup and restore operations with clear prompts, making it ideal for users who prefer a
+          more structured workflow.
+        </p>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Open the Backup Wizard</strong>
+              <p>In cPanel, go to <strong>Files &gt; Backup Wizard</strong>. Click either
+              <strong>Back Up</strong> or <strong>Restore</strong> depending on what you need.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Select what to back up or restore</strong>
+              <p>The wizard presents options: <em>Full Backup</em>, <em>Home Directory</em>,
+              <em>MySQL Databases</em>, or <em>Email Forwarders / Filters</em>. Choose the
+              appropriate option and follow the on-screen instructions.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Complete the process</strong>
+              <p>For backups, choose a destination and click <strong>Generate Backup</strong>.
+              For restores, upload your archive file and click <strong>Restore</strong>. The wizard
+              confirms when the operation is finished.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h2>Backup Types Comparison</h2>
+        <table class="docs-table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>What It Includes</th>
+              <th>File Format</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Full Backup</td>
+              <td>Everything (files + DBs + emails + DNS)</td>
+              <td><code>.tar.gz</code></td>
+            </tr>
+            <tr>
+              <td>Home Directory</td>
+              <td>Website files only</td>
+              <td><code>.tar.gz</code></td>
+            </tr>
+            <tr>
+              <td>MySQL Database</td>
+              <td>A single database</td>
+              <td><code>.sql.gz</code></td>
+            </tr>
+            <tr>
+              <td>Email Forwarders</td>
+              <td>Forwarder rules</td>
+              <td><code>.csv</code></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout warning">
+          <span class="callout-icon">⚠️</span>
+          <p><strong>Not a disaster recovery solution:</strong> cPanel backups are NOT a substitute
+          for a proper off-site disaster recovery plan. Schedule automated backups via WHM or a
+          third-party service, and store copies in at least one location that is separate from
+          your hosting server.</p>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- Page Navigation -->
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="ftp-accounts.html" class="page-nav-btn prev">
+            <span class="nav-arrow">←</span>
+            <div class="nav-info">
+              <span class="nav-label">Previous</span>
+              <span class="nav-title">FTP Accounts</span>
+            </div>
+          </a>
+          <a href="database-management.html" class="page-nav-btn next">
+            <div class="nav-info">
+              <span class="nav-label">Next</span>
+              <span class="nav-title">MySQL Databases</span>
+            </div>
+            <span class="nav-arrow">→</span>
+          </a>
+        </nav>
+
+      </article>
+
+      <!-- Table of Contents -->
+      <aside class="toc" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#download-a-full-backup">Download a Full Backup</a></li>
+          <li><a href="#restore-from-a-partial-backup">Restore from a Partial Backup</a></li>
+          <li><a href="#backup-wizard">Backup Wizard</a></li>
+          <li><a href="#backup-types-comparison">Backup Types Comparison</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="docs-footer">
+      <span>© 2024 cPanel, L.L.C. Documentation compiled by <a href="#">Bit.af</a> for Aria Target.</span>
+      <span>cPanel &amp; WHM Version 132.0.24</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // Sidebar toggle (mobile)
+  const menuToggle = document.getElementById('menu-toggle');
+  const sidebar    = document.getElementById('sidebar');
+  const overlay    = document.getElementById('sidebar-overlay');
+
+  menuToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('visible');
+  });
+
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('visible');
+  });
+
+  // Collapsible nav sections
+  document.querySelectorAll('.nav-section-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('.nav-sub-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+</script>
+</body>
+</html>

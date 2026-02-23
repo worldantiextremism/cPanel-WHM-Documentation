@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Manager — cPanel &amp; WHM Documentation</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="layout">
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚙️</div>
+        <div>
+          <strong>cPanel &amp; WHM</strong>
+          <small>Version 132.0.24</small>
+        </div>
+      </a>
+    </div>
+
+    <div class="sidebar-search">
+      <input type="text" class="search-input" placeholder="Search documentation…" aria-label="Search">
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Documentation navigation">
+
+      <!-- Getting Started -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-start">
+          Getting Started <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-start">
+          <li><a href="index.html" class="nav-link">Introduction</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- cPanel -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-cpanel">
+          cPanel <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-cpanel">
+
+          <!-- Email -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-email">
+              📧 Email <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-email">
+              <li><a href="email-accounts.html" class="nav-sub-link">Email Accounts</a></li>
+              <li><a href="email-forwarders.html" class="nav-sub-link">Email Forwarders</a></li>
+              <li><a href="spam-filters.html" class="nav-sub-link">Spam Filters</a></li>
+            </ul>
+          </li>
+
+          <!-- Files -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-files">
+              📁 Files <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-files">
+              <li><a href="file-manager.html" class="nav-sub-link active">File Manager</a></li>
+              <li><a href="ftp-accounts.html" class="nav-sub-link">FTP Accounts</a></li>
+              <li><a href="backup-restore.html" class="nav-sub-link">Backup &amp; Restore</a></li>
+            </ul>
+          </li>
+
+          <!-- Databases -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-db">
+              🗄️ Databases <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-db">
+              <li><a href="database-management.html" class="nav-sub-link">MySQL Databases</a></li>
+            </ul>
+          </li>
+
+          <!-- Security -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-security">
+              🔒 Security <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-security">
+              <li><a href="ssl-tls.html" class="nav-sub-link">SSL/TLS Manager</a></li>
+            </ul>
+          </li>
+
+          <!-- Domains -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-domains">
+              🌐 Domains <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-domains">
+              <li><a href="dns-zone-editor.html" class="nav-sub-link">DNS Zone Editor</a></li>
+            </ul>
+          </li>
+
+          <!-- Advanced -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-advanced">
+              ⚙️ Advanced <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-advanced">
+              <li><a href="cron-jobs.html" class="nav-sub-link">Cron Jobs</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- WHM -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-whm">
+          WHM <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-whm">
+
+          <!-- Account Management -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-whm-accounts">
+              👥 Account Management <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-whm-accounts">
+              <li><a href="whm-create-account.html" class="nav-sub-link">Create Account</a></li>
+              <li><a href="whm-suspend-account.html" class="nav-sub-link">Suspend Account</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+    </nav>
+  </aside>
+  <!-- ===== END SIDEBAR ===== -->
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+      <div class="topbar-breadcrumb">
+        <span>cPanel</span>
+        <span class="arrow">→</span>
+        <span>Files</span>
+        <span class="arrow">→</span>
+        <span class="current">File Manager</span>
+      </div>
+      <span class="topbar-badge">v132.0.24</span>
+    </header>
+
+    <div class="content-wrapper">
+      <article class="content">
+
+        <header class="page-header">
+          <div class="page-category">cPanel — Files</div>
+          <h1 class="page-title">File Manager</h1>
+          <p class="page-subtitle">
+            Upload, edit, move, delete, and manage all your website files directly in your browser — no FTP client needed.
+          </p>
+          <div class="page-meta">
+            <span>📅 Updated for v132.0.24</span>
+            <span>⏱ 7 min read</span>
+            <span class="badge badge-green">Beginner Friendly</span>
+          </div>
+        </header>
+
+        <!-- Video placeholder -->
+        <div class="video-placeholder">
+          <div class="video-play-btn" role="button" aria-label="Play video">▶</div>
+          <div class="video-title">Using cPanel File Manager</div>
+          <div class="video-subtitle">Files · ~7 minutes</div>
+          <div class="video-badge">📺 Tutorial Video</div>
+        </div>
+
+        <h2>Overview</h2>
+        <p>
+          The <strong>File Manager</strong> in cPanel is a fully browser-based tool that lets you
+          browse, upload, download, create, edit, rename, move, compress, and delete files on your
+          hosting account — all without installing a separate FTP client. It gives you direct access
+          to your server's file system from any device with a modern web browser.
+        </p>
+        <p>
+          The interface resembles a traditional desktop file explorer: a collapsible directory tree
+          sits on the left, the contents of the selected folder appear in the main panel on the right,
+          and a toolbar across the top provides quick-access buttons for the most common operations.
+        </p>
+
+        <h2>Navigate to File Manager</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Log in to cPanel and open File Manager</strong>
+              <p>Log in to your cPanel account, then locate the <strong>Files</strong> section on the
+              home screen and click <strong>File Manager</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>File Manager opens in a new tab</strong>
+              <p>The file manager launches in a new browser tab, showing your directory tree on the
+              left. Your home directory is selected by default. Click any folder in the tree to
+              navigate into it.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="ui-path">
+          <span>cPanel Dashboard</span>
+          <span class="arrow">→</span>
+          <span>Files</span>
+          <span class="arrow">→</span>
+          <span>File Manager</span>
+        </div>
+
+        <h2>Upload Files</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Navigate to the target directory</strong>
+              <p>In the directory tree, click the folder you want to upload files into — for example,
+              <code>public_html</code> for your website root.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Click the Upload button</strong>
+              <p>Click the <strong>Upload</strong> button in the toolbar at the top of the File Manager.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Select or drag-and-drop your files</strong>
+              <p>Click <strong>Select File</strong> and choose files from your computer, or drag and
+              drop files directly onto the upload area. Multiple files can be selected at once.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <strong>Wait for the upload to complete</strong>
+              <p>Monitor the upload progress bar for each file. Once all uploads finish, click the
+              <strong>"Go Back to…"</strong> link to return to your directory and confirm the files
+              are present.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h2>Create a New File or Folder</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Navigate to the desired parent directory</strong>
+              <p>Select the directory in the tree where you want the new file or folder to appear.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Click "+ File" or "+ Folder" in the toolbar</strong>
+              <p>To create a blank file, click <strong>+ File</strong>. To create a new directory,
+              click <strong>+ Folder</strong>. A dialog box will prompt you to enter a name.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Enter a name and confirm</strong>
+              <p>Type the file or folder name (e.g., <code>index.html</code> or <code>images</code>)
+              and click <strong>Create New File</strong> / <strong>Create New Folder</strong>. The
+              new item appears immediately in the file list.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h2>Edit a File</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Select the file</strong>
+              <p>Click once on the file you want to edit to highlight it (e.g., <code>index.html</code>
+              inside <code>public_html</code>).</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Click "Edit" in the toolbar</strong>
+              <p>Click the <strong>Edit</strong> button. cPanel will ask whether to open the file in
+              the <em>Code Editor</em> (syntax highlighting) or the basic <em>Text Editor</em>.
+              Choose <strong>Edit</strong> to proceed with the code editor.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Make your changes</strong>
+              <p>Edit the file content directly in the browser-based editor. The code editor provides
+              line numbers and syntax highlighting for HTML, CSS, PHP, and other common formats.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <strong>Save the file</strong>
+              <p>Click <strong>Save Changes</strong> in the top-right of the editor. Your changes
+              take effect immediately on the server. Close the editor tab when finished.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h2>Common Operations</h2>
+        <table class="docs-table">
+          <thead>
+            <tr>
+              <th>Action</th>
+              <th>How To</th>
+              <th>Shortcut</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Upload</td>
+              <td>Upload button in toolbar</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Create File</td>
+              <td>+File button in toolbar</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Create Folder</td>
+              <td>+Folder button in toolbar</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Rename</td>
+              <td>Right-click &gt; Rename or F2</td>
+              <td>F2</td>
+            </tr>
+            <tr>
+              <td>Delete</td>
+              <td>Select + Delete button</td>
+              <td>Del</td>
+            </tr>
+            <tr>
+              <td>Compress / Extract</td>
+              <td>Right-click &gt; Compress / Extract</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Permissions</td>
+              <td>Right-click &gt; Change Permissions</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout warning">
+          <span class="callout-icon">⚠️</span>
+          <p><strong>Editing live files:</strong> Editing or deleting files in <code>public_html</code>
+          directly affects your live website. Always keep a backup before making changes.</p>
+        </div>
+
+        <div class="callout info">
+          <span class="callout-icon">ℹ️</span>
+          <p>Use the <code>.htaccess</code> file in <code>public_html</code> to control redirects,
+          password protection, and caching. Edit it with caution — a syntax error can make your site
+          temporarily unavailable.</p>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- Page Navigation -->
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="spam-filters.html" class="page-nav-btn prev">
+            <span class="nav-arrow">←</span>
+            <div class="nav-info">
+              <span class="nav-label">Previous</span>
+              <span class="nav-title">Spam Filters</span>
+            </div>
+          </a>
+          <a href="ftp-accounts.html" class="page-nav-btn next">
+            <div class="nav-info">
+              <span class="nav-label">Next</span>
+              <span class="nav-title">FTP Accounts</span>
+            </div>
+            <span class="nav-arrow">→</span>
+          </a>
+        </nav>
+
+      </article>
+
+      <!-- Table of Contents -->
+      <aside class="toc" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#navigate-to-file-manager">Navigate to File Manager</a></li>
+          <li><a href="#upload-files">Upload Files</a></li>
+          <li><a href="#create-a-new-file-or-folder">Create a New File or Folder</a></li>
+          <li><a href="#edit-a-file">Edit a File</a></li>
+          <li><a href="#common-operations">Common Operations</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="docs-footer">
+      <span>© 2024 cPanel, L.L.C. Documentation compiled by <a href="#">Bit.af</a> for Aria Target.</span>
+      <span>cPanel &amp; WHM Version 132.0.24</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // Sidebar toggle (mobile)
+  const menuToggle = document.getElementById('menu-toggle');
+  const sidebar    = document.getElementById('sidebar');
+  const overlay    = document.getElementById('sidebar-overlay');
+
+  menuToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('visible');
+  });
+
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('visible');
+  });
+
+  // Collapsible nav sections
+  document.querySelectorAll('.nav-section-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('.nav-sub-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+</script>
+</body>
+</html>
