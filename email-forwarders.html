@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Forwarders — cPanel &amp; WHM Documentation</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="layout">
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚙️</div>
+        <div>
+          <strong>cPanel &amp; WHM</strong>
+          <small>Version 132.0.24</small>
+        </div>
+      </a>
+    </div>
+
+    <div class="sidebar-search">
+      <input type="text" class="search-input" placeholder="Search documentation…" aria-label="Search">
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Documentation navigation">
+
+      <!-- Getting Started -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-start">
+          Getting Started <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-start">
+          <li><a href="index.html" class="nav-link">Introduction</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- cPanel -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-cpanel">
+          cPanel <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-cpanel">
+
+          <!-- Email -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-email">
+              📧 Email <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-email">
+              <li><a href="email-accounts.html" class="nav-sub-link">Email Accounts</a></li>
+              <li><a href="email-forwarders.html" class="nav-sub-link active">Email Forwarders</a></li>
+              <li><a href="spam-filters.html" class="nav-sub-link">Spam Filters</a></li>
+            </ul>
+          </li>
+
+          <!-- Files -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-files">
+              📁 Files <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-files">
+              <li><a href="file-manager.html" class="nav-sub-link">File Manager</a></li>
+              <li><a href="ftp-accounts.html" class="nav-sub-link">FTP Accounts</a></li>
+              <li><a href="backup-restore.html" class="nav-sub-link">Backup &amp; Restore</a></li>
+            </ul>
+          </li>
+
+          <!-- Databases -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-db">
+              🗄️ Databases <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-db">
+              <li><a href="database-management.html" class="nav-sub-link">MySQL Databases</a></li>
+            </ul>
+          </li>
+
+          <!-- Security -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-security">
+              🔒 Security <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-security">
+              <li><a href="ssl-tls.html" class="nav-sub-link">SSL/TLS Manager</a></li>
+            </ul>
+          </li>
+
+          <!-- Domains -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-domains">
+              🌐 Domains <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-domains">
+              <li><a href="dns-zone-editor.html" class="nav-sub-link">DNS Zone Editor</a></li>
+            </ul>
+          </li>
+
+          <!-- Advanced -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-advanced">
+              ⚙️ Advanced <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-advanced">
+              <li><a href="cron-jobs.html" class="nav-sub-link">Cron Jobs</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <!-- WHM -->
+      <div class="nav-section">
+        <div class="nav-section-label open" data-target="nav-whm">
+          WHM <span class="toggle-arrow">▶</span>
+        </div>
+        <ul class="nav-links" id="nav-whm">
+
+          <!-- Account Management -->
+          <li>
+            <div class="nav-sub-label open" data-target="nav-whm-accounts">
+              👥 Account Management <span class="toggle-arrow">▶</span>
+            </div>
+            <ul class="nav-sub" id="nav-whm-accounts">
+              <li><a href="whm-create-account.html" class="nav-sub-link">Create Account</a></li>
+              <li><a href="whm-suspend-account.html" class="nav-sub-link">Suspend Account</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+    </nav>
+  </aside>
+  <!-- ===== END SIDEBAR ===== -->
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+      <div class="topbar-breadcrumb">
+        <span>cPanel</span>
+        <span class="arrow">→</span>
+        <span>Email</span>
+        <span class="arrow">→</span>
+        <span class="current">Email Forwarders</span>
+      </div>
+      <span class="topbar-badge">v132.0.24</span>
+    </header>
+
+    <div class="content-wrapper">
+      <article class="content">
+
+        <header class="page-header">
+          <div class="page-category">cPanel — Email</div>
+          <h1 class="page-title">Email Forwarders</h1>
+          <p class="page-subtitle">
+            Automatically redirect emails from one address to another — within your domain or to any external address.
+          </p>
+          <div class="page-meta">
+            <span>📅 Updated for v132.0.24</span>
+            <span>⏱ 4 min read</span>
+            <span class="badge badge-blue">Intermediate</span>
+          </div>
+        </header>
+
+        <!-- Video placeholder -->
+        <div class="video-placeholder">
+          <div class="video-play-btn" role="button" aria-label="Play video">▶</div>
+          <div class="video-title">Setting Up Email Forwarders</div>
+          <div class="video-subtitle">Email · ~5 minutes</div>
+          <div class="video-badge">📺 Tutorial Video</div>
+        </div>
+
+        <h2>What Are Email Forwarders?</h2>
+        <p>
+          An <strong>email forwarder</strong> automatically copies every incoming message received at one
+          address and delivers it to one or more destination addresses. The original mailbox does not need
+          to exist — the forwarder intercepts the message and redirects it before it is stored locally.
+        </p>
+        <p>
+          For example, you can forward <code>info@yourdomain.com</code> to your personal Gmail account so
+          you receive all enquiries in one place without checking a separate inbox. Forwarders can point
+          to any valid email address, including addresses on other domains or on the same server.
+        </p>
+
+        <h2>Create an Email Forwarder</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Log in to cPanel</strong>
+              <p>Open your browser and navigate to <code>https://yourdomain.com:2083</code>. Enter your cPanel username and password, then click <strong>Log In</strong>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Go to Email &gt; Forwarders</strong>
+              <p>From the cPanel home screen, locate the <strong>Email</strong> section and click <strong>Forwarders</strong>.</p>
+              <div class="ui-path">
+                <span>cPanel</span>
+                <span class="arrow">→</span>
+                <span>Email</span>
+                <span class="arrow">→</span>
+                <span>Forwarders</span>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Click "Add Forwarder"</strong>
+              <p>On the Forwarders page, click the <strong>Add Forwarder</strong> button to open the forwarder creation form.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <strong>Enter the Address to Forward and Destination</strong>
+              <p>In the <strong>Address to Forward</strong> field, type the local part of the source address (e.g., <code>info</code> for <code>info@yourdomain.com</code>). In the <strong>Destination</strong> field, enter the full email address you want mail redirected to.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <strong>Click "Add Forwarder" to save</strong>
+              <p>Review the source and destination, then click <strong>Add Forwarder</strong>. The new forwarder will appear immediately in the forwarders list.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="callout info">
+          <span class="callout-icon">ℹ️</span>
+          <p>Use a catch-all forwarder to capture emails sent to any non-existent address at your domain.
+          Go to <strong>Email &gt; Forwarders &gt; Add Domain Forwarder</strong> and enter a destination
+          address — all mail to unknown addresses on your domain will be redirected there.</p>
+        </div>
+
+        <h2>Forward to a System Account vs External Address</h2>
+        <p>
+          When creating a forwarder, cPanel offers several destination types. Choose the one that best
+          suits your workflow:
+        </p>
+        <table class="docs-table">
+          <thead>
+            <tr>
+              <th>Destination Type</th>
+              <th>Description</th>
+              <th>Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Email Address</td>
+              <td>Forward to any email inbox</td>
+              <td>Send to Gmail, Yahoo, or another domain</td>
+            </tr>
+            <tr>
+              <td>System Account</td>
+              <td>Forward to another cPanel email</td>
+              <td>Keep mail within the same server</td>
+            </tr>
+            <tr>
+              <td>Discard</td>
+              <td>Silently delete the email</td>
+              <td>Reject spam to specific addresses</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Delete a Forwarder</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <strong>Navigate to Email &gt; Forwarders</strong>
+              <p>From the cPanel home screen, go to <strong>Email &gt; Forwarders</strong> to view all existing forwarders.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <strong>Locate the forwarder you want to remove</strong>
+              <p>Find the forwarder in the list. You can use the search field to filter by address if you have many entries.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <strong>Click "Delete" and confirm</strong>
+              <p>Click the <strong>Delete</strong> link next to the forwarder, then confirm the deletion when prompted. The forwarder is removed immediately and emails will no longer be redirected.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="callout warning">
+          <span class="callout-icon">⚠️</span>
+          <p><strong>Deliverability notice:</strong> Forwarding emails to free services (e.g., Gmail) may
+          trigger spam filters on the recipient end. Ensure your domain has valid <strong>DKIM</strong>
+          and <strong>SPF</strong> records configured to improve deliverability of forwarded messages.</p>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- Page Navigation -->
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="email-accounts.html" class="page-nav-btn prev">
+            <span class="nav-arrow">←</span>
+            <div class="nav-info">
+              <span class="nav-label">Previous</span>
+              <span class="nav-title">Email Accounts</span>
+            </div>
+          </a>
+          <a href="spam-filters.html" class="page-nav-btn next">
+            <div class="nav-info">
+              <span class="nav-label">Next</span>
+              <span class="nav-title">Spam Filters</span>
+            </div>
+            <span class="nav-arrow">→</span>
+          </a>
+        </nav>
+
+      </article>
+
+      <!-- Table of Contents -->
+      <aside class="toc" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#what-are-email-forwarders">What Are Email Forwarders?</a></li>
+          <li><a href="#create-an-email-forwarder">Create an Email Forwarder</a></li>
+          <li><a href="#forward-to-a-system-account-vs-external-address">System Account vs External</a></li>
+          <li><a href="#delete-a-forwarder">Delete a Forwarder</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="docs-footer">
+      <span>© 2024 cPanel, L.L.C. Documentation compiled by <a href="#">Bit.af</a> for Aria Target.</span>
+      <span>cPanel &amp; WHM Version 132.0.24</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // Sidebar toggle (mobile)
+  const menuToggle = document.getElementById('menu-toggle');
+  const sidebar    = document.getElementById('sidebar');
+  const overlay    = document.getElementById('sidebar-overlay');
+
+  menuToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('visible');
+  });
+
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('visible');
+  });
+
+  // Collapsible nav sections
+  document.querySelectorAll('.nav-section-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('.nav-sub-label').forEach(label => {
+    label.addEventListener('click', () => {
+      const target = document.getElementById(label.dataset.target);
+      if (!target) return;
+      target.classList.toggle('collapsed');
+      label.classList.toggle('open');
+    });
+  });
+</script>
+</body>
+</html>
